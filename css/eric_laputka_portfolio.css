@@ -28,6 +28,9 @@ header{
 
 }
 
+small{
+	color: #004238;
+}
 
 #head{
 	display: flex;
@@ -91,6 +94,8 @@ nav li a:hover{
 footer{
 	background-color: #A7D1C9;
 		width: 100%;
+			color: #00947c;
+
 	font-family: clarendon-urw, serif;
 		font-weight: bolder;
 	font-style: normal;
