@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Eric Laputka's work developing educational iOS games at LightBear Software, including UIKit interfaces, user progress systems, adaptive layouts, and phoneme-aware gameplay." name="description"/>
+<title>LightBear Software — Eric Laputka</title>
+<link href="css/eric_laputka_portfolio.css" rel="stylesheet"/>
+<link href="css/portfolio-enhancements.css" rel="stylesheet"/>
+<link href="https://use.typekit.net/bdy4vlj.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* LightBear-specific media fit: preserve full artwork and UI screenshots. */
+.case-hero-art.media-placeholder-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border-style: solid;
+    background: #ffffff;
+}
+.case-hero-art.media-placeholder-hero::after {
+    display: none;
+}
+.case-hero-art.media-placeholder-hero > img {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: 245px;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Screenshots size to their own aspect ratio instead of being cropped to 16:9. */
+.case-gallery .media-figure {
+    overflow: hidden;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 5px;
+    background: #ffffff;
+}
+.case-gallery .media-figure .media-placeholder {
+    display: block;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #edf2ef;
+}
+.case-gallery .media-figure .media-placeholder::after {
+    display: none;
+}
+.case-gallery .media-figure .media-placeholder > img {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 680px;
+    object-fit: contain;
+    object-position: center;
+    background: #edf2ef;
+}
+.case-gallery .media-figure figcaption {
+    padding: 11px 13px;
+}
+
+/* Published app links. */
+.published-apps {
+    margin: -30px 0 60px;
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 5px;
+    background: #e4f0ed;
+}
+.published-apps-heading {
+    margin-bottom: 16px;
+}
+.published-apps-heading .section-kicker {
+    margin-bottom: 5px;
+}
+.published-apps-heading h2 {
+    margin: 0 0 5px;
+    color: var(--portfolio-deep);
+    font-family: var(--portfolio-display);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 400;
+}
+.published-apps-intro {
+    margin: 0;
+    color: var(--portfolio-ink);
+    font-size: 12px;
+}
+.published-app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.published-app-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 15px;
+    border: 1px solid rgba(0,66,56,.15);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--portfolio-deep);
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.published-app-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--portfolio-teal);
+    box-shadow: 0 8px 18px rgba(0,66,56,.1);
+}
+.published-app-name {
+    color: var(--portfolio-deep);
+    font-family: var(--portfolio-display);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+.published-app-store {
+    color: #63766e;
+    font-size: 9px;
+    line-height: 1.45;
+}
+.published-app-cta {
+    margin-top: 5px;
+    color: var(--portfolio-teal);
+    font-size: 10px;
+    font-weight: 900;
+}
+@media (max-width: 760px) {
+    .published-app-grid {
+        grid-template-columns: 1fr;
+    }
+    .published-apps {
+        margin: -12px 0 42px;
+        padding: 17px;
+    }
+    .case-hero-art.media-placeholder-hero > img {
+        height: 200px;
+    }
+}
+</style></head>
+<body class="case-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site-header" id="top">
+<header class="site-brand">
+<a href="index.html">Eric Laputka</a>
+<span>Technical Game Designer</span>
+</header>
+<nav aria-label="Main navigation">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="work.html">My Work</a></li>
+<li><a href="eric_laputka_portfolio_resume.html">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+<main class="case-study page-width" id="main">
+<div class="case-breadcrumb">
+<a href="index.html">Home</a><span>/</span>
+<a href="work.html">My Work</a><span>/</span>
+<span>LightBear Software</span>
+</div>
+<header class="case-hero">
+<div class="case-hero-copy">
+<p class="eyebrow">LIGHTBEAR SOFTWARE · PROFESSIONAL PROJECT</p>
+<h1>Educational iOS<br/><em>Games</em></h1>
+<p class="case-hero-lede">I develop and maintain educational iOS games in Swift and UIKit. My work has grown from updating existing touch interactions to building responsive interfaces, user progress systems, and a word-building game with layout and spelling logic designed around how children learn.</p>
+<div class="case-tag-row">
+<span>App Development</span>
+<span>Gameplay Systems</span>
+<span>UI / Interaction Design</span>
+<span>Swift · UIKit</span>
+</div>
+</div>
+<div class="case-hero-art media-placeholder media-placeholder-hero"><img alt="LightBear Software logo" src="images/lightbear-logo.png"/></div>
+</header>
+<div class="case-facts">
+<div><span>MY ROLE</span><strong>App Developer &amp; Programmer</strong></div>
+<div><span>TOOLS</span><strong>Swift · UIKit · Xcode</strong></div>
+<div><span>PRODUCTS</span><strong>3 published iOS apps</strong></div>
+<div><span>RESULT</span><strong>4.3+ stars · 40+ reviews each</strong></div>
+</div><section aria-label="Published apps on the App Store" class="published-apps"><div class="published-apps-heading"><p class="section-kicker">PUBLISHED APPS</p><h2>Available on the App Store.</h2><p class="published-apps-intro">The three iOS apps I worked on are available here:</p></div><div class="published-app-grid"><a class="published-app-card" href="https://apps.apple.com/us/app/abc-magic-phonics-2/id411576364" rel="noopener noreferrer" target="_blank"><strong class="published-app-name">ABC Magic 2</strong><span class="published-app-store">ABC Magic Phonics 2 on the App Store</span><span class="published-app-cta">View on App Store ↗</span></a><a class="published-app-card" href="https://apps.apple.com/us/app/sentence-reading-magic/id454581599" rel="noopener noreferrer" target="_blank"><strong class="published-app-name">Sentence Reading Magic 1</strong><span class="published-app-store">Sentence Reading Magic on the App Store</span><span class="published-app-cta">View on App Store ↗</span></a><a class="published-app-card" href="https://apps.apple.com/us/app/sentence-reading-magic-2/id781732134" rel="noopener noreferrer" target="_blank"><strong class="published-app-name">Sentence Reading Magic 2</strong><span class="published-app-store">Sentence Reading Magic 2 on the App Store</span><span class="published-app-cta">View on App Store ↗</span></a></div></section>
+<section class="case-intro content-narrow">
+<p class="section-kicker">THE PROJECT</p>
+<h2>From learning UIKit to owning larger gameplay systems.</h2>
+<p>ABC Magic 2 was my introduction to Swift, Xcode, and UIKit. The Sentence Reading Magic 1 remake and Sentence Reading Magic 2 pushed me further into data handling, adaptive layout, and preserving in-progress game state. In Segmented Reading Liftoff, I applied that experience to a larger build, taking ownership of most of the Word Building game while contributing to the rest of the app.</p>
+<p>The common challenge across all three projects is that an educational interaction has to do more than look correct on one screen. Touch targets, saved progress, tile behavior, and layout calculations all need to remain consistent as the player changes settings, switches users, or plays on a different iPhone or iPad.</p>
+</section><nav aria-label="LightBear case study sections" class="case-toc">
+<a href="#abc-magic-2"><span>01</span> ABC Magic 2</a>
+<a href="#sentence-reading-magic"><span>02</span> Sentence Reading Magic</a>
+<a href="#segmented-reading-liftoff"><span>03</span> Segmented Reading Liftoff</a>
+</nav>
+<section class="case-standard-section" id="abc-magic-2">
+<div class="map-section-heading">
+<div>
+<p class="section-kicker">APP DEVELOPMENT / 01</p>
+<h2>ABC Magic 2<span class="teal-period">.</span></h2>
+</div>
+<p class="map-section-summary">My first iOS project: learning Swift and UIKit while updating an established game’s buttons, touch areas, and input behavior.</p>
+</div>
+<div class="case-text-columns">
+<div>
+<h3>Learning Swift inside an existing app</h3>
+<p>ABC Magic 2 was my first time working with Swift, Xcode, and UIKit. The first month involved a steep learning curve, but I was able to build momentum by learning the language while reading the existing code and tracing how the screens and interactions fit together. I was already comfortable picking up programming languages and moving through unfamiliar code, so I could learn the framework while contributing to the game rather than treating it as a separate exercise.</p>
+</div>
+<div>
+<h3>Updating touch and button behavior</h3>
+<p>A large part of my work was updating the game’s buttons and touch bounds. The original input relied on screen-position checks to decide where a player had tapped, rather than using dedicated touch images tied to the interface. That meant understanding the difference between where an element appeared and where the app actually registered input. Working through those bounds gave me a practical introduction to UIKit’s view and coordinate systems, as well as the maintenance challenges of an interface built around an older interaction model.</p>
+</div>
+</div>
+<div class="case-gallery">
+<figure class="media-figure" style="grid-column: 1 / -1; max-width: 860px; width: 100%; margin: 0 auto;">
+<div class="media-placeholder"><img alt="ABC Magic 2 touch-zone debug overlay showing the interactive UI bounds." loading="lazy" src="images/pku-abc-screenshot.png"/></div>
+<figcaption><b>01 / ABC Magic 2</b> A screenshot showing the touch zones I built for each UI element. The debug overlay helped me tighten and verify the hit bounds.</figcaption>
+</figure>
+</div>
+<div class="case-callout">
+<span>FOUNDATION / WORKING WITH UIKit</span>
+<p><strong>Learning the framework I inherited made me a better app developer.</strong> All three apps use UIKit. A new interface might be more straightforward to build with SwiftUI, but maintaining and extending these products meant learning the framework they were already built on. I would be interested in revisiting ABC Magic 2 with more modern patterns in the future; working in UIKit first gave me a much stronger grounding in view hierarchies, layout, and touch handling.</p>
+</div>
+</section>
+<section class="case-standard-section" id="sentence-reading-magic">
+<div class="map-section-heading">
+<div>
+<p class="section-kicker">APP DEVELOPMENT / 02</p>
+<h2>Sentence Reading Magic 1 &amp; 2<span class="teal-period">.</span></h2>
+</div>
+<p class="map-section-summary">Where I found my footing in UIKit through user data, adaptive touch interactions, and detail-heavy sentence-building layout work.</p>
+</div>
+<div class="case-text-columns">
+<div>
+<h3>Progress, profiles, and saved state</h3>
+<p>My responsibilities expanded into tracking lesson progress, saving game state, and making sure that information stayed attached to the correct user. Because the apps support multiple profiles, the selected user’s progress and settings need to be restored when they sign in, and kept separate when someone switches to another profile. I also worked on image-based touch interactions that scale across iPads, standard iPhones, and smaller iPhone screens, so controls remain usable without relying on one device’s dimensions.</p>
+</div>
+<div>
+<h3>Sentence layouts that preserve a round</h3>
+<p>In the sentence-building activity, players drag words into the correct order. I added the option to center- or left-align the words, then made sure the activity could move between those settings without losing placed words. For example, if a player had already placed two words, opened settings, and changed the alignment, those words needed to be repositioned correctly when the player returned. The layout had to respond to the new setting while preserving the current round instead of rebuilding it from scratch.</p>
+</div>
+</div>
+<div class="case-callout">
+<span>LAYOUT / DEBUGGING DETAIL</span>
+<p><strong>A few pixels exposed a stale layout calculation.</strong> Font selection made the layout more complicated because each font could change the dimensions of both placed and unplaced word boxes. While checking the centered layout, I noticed the words were slightly off-center. I measured the difference to confirm it wasn’t just an optical impression, then traced it to the X-offset calculation: it was using the box width from before the font changed, even though the new positions were being calculated after the resize. Updating the calculation to use the current dimensions fixed the alignment. It was a small visual issue, but it revealed a mismatch in the order the layout values were being updated.</p>
+</div>
+<div class="case-gallery">
+<figure class="media-figure" style="grid-column: 1 / -1; max-width: 860px; width: 100%; margin: 0 auto;">
+<div class="media-placeholder"><img alt="Sentence Reading Magic sentence-building screen showing the word alignment issue." loading="lazy" src="images/pku-srm-screenshot.png"/></div>
+<figcaption><b>02 / Sentence construction</b> A screenshot I took while debugging to show that the words were slightly off-center before the alignment fix.</figcaption>
+</figure>
+</div>
+</section>
+<section class="case-standard-section" id="segmented-reading-liftoff">
+<div class="map-section-heading">
+<div>
+<p class="section-kicker">APP DEVELOPMENT / 03</p>
+<h2>Segmented Reading Liftoff<span class="teal-period">.</span></h2>
+</div>
+<p class="map-section-summary">A ground-up app build where I took ownership of more than 90% of Word Building and contributed to the supporting user, parent, admin, and settings systems.</p>
+</div>
+<p class="section-lead">I worked with the lead developer and project lead to build Segmented Reading Liftoff from the ground up. My largest contribution was implementing more than 90% of Word Building, while also helping with the parent, admin, settings, and user-management pages. I worked on the data behind those features too, including game-specific settings and unlock states that had to be saved and applied to each individual user. This was a shift from updating individual features to owning a substantial part of a game while keeping it connected to the larger application.</p>
+<div class="case-text-columns">
+<div>
+<h3>A board governed by placement rules</h3>
+<p>Word Building gives the player a picture and its sound, then asks them to spell the word using letter and grapheme tiles. The game covers roughly 120 words. The board mixes single-letter tiles with two- and three-letter grapheme tiles, plus distractors that make later rounds more challenging. Our first layout approach calculated each tile’s position individually and allowed a small amount of spacing tolerance. In practice, that was difficult to keep consistent across all the combinations and device sizes. We replaced it with ten placement zones and rules governing which tile types could sit beside one another. For example, double tiles could not sit next to other double or triple tiles, and the placement logic aimed to distribute tiles fairly across both sides of the board.</p>
+</div>
+<div>
+<h3>Distractors that respect spelling patterns</h3>
+<p>I built the logic that selects incorrect tile options from pools of possible distractors based on the target word’s spelling rules. The choices could not be completely random: they needed to fit the relevant phoneme group and respect graphemes that work together. In “bike,” for example, the “i” and silent “e” form a paired pattern, so the game needs to handle them together; a distractor pair such as “u” and “e” must move together too. The logic also accounts for letters that represent different sounds in different words. The “a” in “make” does not make the same sound as the “a” in “call,” so matching by letter alone would not be enough.</p>
+</div>
+</div>
+<div class="case-callout">
+<span>IMPLEMENTATION / GAMEPLAY DESIGN</span>
+<p><strong>The board had to be challenging without teaching the wrong pattern.</strong> The ten-zone layout solved a spatial problem: it gave the game predictable placement rules for different tile sizes and helped keep the board balanced. The distractor system solved a learning-design problem: wrong answers needed to be plausible choices without breaking apart spelling patterns or mixing unrelated sounds. I had to consider not only whether the code could generate a set of tiles, but whether the resulting set would be clear and fair to a child learning to spell.</p>
+</div>
+<div class="case-gallery">
+<figure class="media-figure" style="grid-column: 1 / -1; max-width: 860px; width: 100%; margin: 0 auto;">
+<div class="media-placeholder"><img alt="Segmented Reading Liftoff Word Building board with debug placement zones visible." loading="lazy" src="images/pku-srl-screenshot.png"/></div>
+<figcaption><b>03 / Word Building</b> The debug zones I built to visualize the available space for each tile and prevent the letters from overlapping.</figcaption>
+</figure>
+</div>
+<div class="case-callout">
+<span>TECHNICAL NOTE / GRAPHEME PARSING</span>
+<p><strong>Pattern recognition made the spelling logic easier to maintain.</strong> Alongside the tile-selection rules, I worked on grapheme parsing and matching so the game could recognize prioritized spelling patterns instead of accumulating separate one-off checks. Refactoring that logic simplified the parser by approximately 60%. This was a good example of how the work connected programming and design: the parser had to identify the right pattern, the tile system had to represent it, and the final interaction had to make sense to the player.</p>
+</div>
+</section>
+<section class="case-reflection content-narrow">
+<p class="section-kicker">04 / OUTCOME</p>
+<h2>From maintaining features to building systems.</h2>
+<p>Across the three apps, I became more confident working in Swift and UIKit and more comfortable taking ownership of larger parts of an application. The work has covered touch handling, responsive layouts, saved user progress, complex tile behavior, and spelling-pattern logic. It has also given me room to contribute as a designer: not just making a feature function, but questioning whether the interaction and feedback will make sense to a child using it to learn.</p>
+<p>The three apps are published on the App Store and each has received 40+ reviews, with an average rating of approximately 4.3 stars.</p>
+</section>
+<div class="case-next-project">
+<a href="work.html">← Back to all projects</a>
+<a href="chokepoint.html">Next: ChokePoint →</a>
+</div>
+</main>
+<footer class="site-footer" id="contact">
+<div class="page-width footer-content">
+<div>
+<p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p>
+<h2>Let's make a game.</h2>
+</div>
+<div class="footer-contact-links">
+<a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a>
+<a href="https://www.linkedin.com/in/eric-laputka" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+</div>
+<div class="footer-bottom">
+<span>Eric Laputka · Technical Game Designer</span>
+<a href="#top">Back to top ↑</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

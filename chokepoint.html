@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Eric Laputka's technical game design, multiplayer level design, and gameplay implementation work on World War II Online: ChokePoint.">
+	<title>ChokePoint — Eric Laputka</title>
+	<link rel="stylesheet" type="text/css" href="css/eric_laputka_portfolio.css">
+	<link rel="stylesheet" type="text/css" href="css/portfolio-enhancements.css">
+	<link rel="stylesheet" type="text/css" href="css/chokepoint-video-additions.css">
+	<link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="case-page">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div id="top" class="site-header">
+		<header class="site-brand"><a href="index.html">Eric Laputka</a><span>Technical Game Designer</span></header>
+		<nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="work.html">My Work</a></li><li><a href="eric_laputka_portfolio_resume.html">Resume</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+	</div>
+
+	<main id="main" class="case-study page-width">
+		<div class="case-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="work.html">My Work</a><span>/</span><span>ChokePoint</span></div>
+		<header class="case-hero">
+			<div class="case-hero-copy">
+				<p class="eyebrow">PLAYNET INC. · PROFESSIONAL PROJECT</p>
+				<h1>World War II Online:<br><em>ChokePoint</em></h1>
+				<p class="case-hero-lede">A multiplayer WWII shooter where the level is part of the fight. My work has focused on designing and refining maps, implementing networked gameplay, and solving the technical problems that show up when real players get involved.</p>
+				<div class="case-tag-row"><span>Technical Game Design</span><span>Level Design</span><span>Gameplay Programming</span><span>Environment Art</span></div>
+			</div>
+			<div class="case-hero-art media-placeholder media-placeholder-hero">
+				<span class="placeholder-icon"><img src="images/chokepointnew.jpg" alt="Action image used on steam page"></span>
+			</div>
+		</header>
+
+		<div class="case-facts">
+			<div><span>MY ROLE</span><strong>Technical Game Designer / Game Developer</strong></div>
+			<div><span>ENGINE</span><strong>Unreal Engine 5</strong></div>
+			<div><span>TOOLS</span><strong>C++ · Blueprints · Blender · Substance Painter</strong></div>
+			<div><span>FOCUS</span><strong>Maps · Replication · Traversal · Optimization</strong></div>
+		</div>
+
+		<section class="case-intro content-narrow">
+			<p class="section-kicker">THE PROJECT</p>
+			<h2>Designing spaces that have to work once players get there.</h2>
+			<p>At Playnet, I've worked across level design, environment restoration, and gameplay implementation on ChokePoint. LaFiere was my first map in Unreal Engine and the primary map used for community playtests. I later helped restore and refine Carentan and Eglise, each with its own technical and gameplay challenges.</p>
+			<p>Below, I've broken down the work by map, followed by a few gameplay systems I've implemented. The focus is on the problems I ran into, the changes I made, and what I learned from seeing those changes in actual matches.</p>
+		</section>
+
+		<section class="case-video-section content-narrow" aria-labelledby="playtest-video-title">
+			<div class="case-video-copy">
+				<p class="section-kicker">SEE IT IN ACTION</p>
+				<h2 id="playtest-video-title">Community playtest footage.</h2>
+				<p>ChokePoint is built around multiplayer matches, so screenshots only tell part of the story. Here's footage from the game's community playtests, where you can see the maps and combat flow in motion.</p>
+				<p class="video-note">Video published on the official ChokePoint YouTube channel.</p>
+			</div>
+			<div class="case-video-frame">
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/jqggMrKPfmg?si=d6mhYYhJEh3cthn2" title="ChokePoint community playtest footage" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+			</div>
+			<p class="video-fallback">Can't view the embed? <a href="https://www.youtube.com/watch?v=jqggMrKPfmg" target="_blank" rel="noopener noreferrer">Watch the playtest on YouTube ↗</a></p>
+		</section>
+
+		<nav class="case-toc" aria-label="ChokePoint case study sections">
+			<a href="#lafiere"><span>01</span> LaFiere</a>
+			<a href="#carentan"><span>02</span> Carentan</a>
+			<a href="#eglise"><span>03</span> Eglise</a>
+			<a href="#gameplay-systems"><span>04</span> Gameplay systems</a>
+		</nav>
+
+		<section class="map-case-section" id="lafiere">
+			<div class="map-section-heading">
+				<div><p class="section-kicker">MAP DESIGN / 01</p><h2>LaFiere<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">My first map in Unreal Engine and the one that gave me the most experience with restoration, historical reference, and community playtesting.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Starting with a rough level</h3><p>LaFiere was my first map in Unreal Engine; most of my previous experience was in Unity, so the project was also my introduction to the engine's level-design workflow. The map needed significant cleanup: interior lighting had to be rebuilt, the world lighting was overexposed, textures were missing, and assets were floating, misplaced, or unfinished. I often had to work out the intended purpose of existing props and layouts before deciding how to restore them.</p></div>
+				<div><h3>Restoration and the bridge</h3><p>I rebuilt lighting in the first manor, including a side room where sunlight cuts through a window, and repaired the destroyed church's broken collisions, placement, and interior and exterior textures. The largest task was the LaFiere bridge. Working from historical references, I matched its structure, water level, brick size and color, arch details, and railing height, then added props to create reasons for players to fight on and around it. Playtests helped me check whether details such as the historically accurate railing height worked in combat.</p></div>
+			</div>
+			<div class="case-gallery">
+				<figure class="media-figure media-figure-wide"><div class="media-placeholder image-slideshow"
+     data-image-slideshow
+     role="group"
+     aria-label="LaFiere bridge image gallery">
+
+    <div class="slideshow-viewport">
+        <img class="slideshow-slide is-active"
+             src="images/chokepoint/laf05.png"
+             alt="LaFiere bridge overview">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/laf06.png"
+             alt="LaFiere bridge from the Allied approach">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/laf01.png"
+             alt="LaFiere bridge close-up showing brickwork">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/laf02.png"
+             alt="LaFiere bridge surrounding gameplay area">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/laf04.png"
+             alt="LaFiere bridge during a multiplayer match">
+    </div>
+
+    <button class="slideshow-image-button"
+            type="button"
+            aria-label="Show next image">
+        <span class="slideshow-hint">
+            Click to browse images
+        </span>
+    </button>
+
+    <button class="slideshow-control slideshow-prev"
+            type="button"
+            aria-label="Previous image">‹</button>
+
+    <button class="slideshow-control slideshow-next"
+            type="button"
+            aria-label="Next image">›</button>
+
+    <span class="slideshow-counter" aria-live="polite">
+        1 / 5
+    </span>
+</div>
+<figcaption><b>01 / Route and objective layout</b>Some glamour shots to show off my work and the size of the map itself</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+            data-first-label="Game Version"
+    data-second-label="Historical Reference"
+    data-hint="Click to compare game version and historical reference"
+        aria-pressed="false"
+        aria-label="Toggle before and after images of the LaFiere bridge">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/lafBridge.png"
+                alt="Lighting before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/lafBridgeReal.png"
+                alt="Lighting after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle current vs old versions
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Current
+        </span>
+    </button>
+			</div>
+			<figcaption><b>02 / Bridge reconstruction</b>How the bridge currently looks vs the historic version.</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+            data-first-label="Current"
+    data-second-label="Before"
+    data-hint="Click to compare game version and historical reference"
+        aria-pressed="false"
+        aria-label="Toggle before and after images of the LaFiere bridge">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/Laf_Lighting_After.png"
+                alt="LaFiere bridge before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/Laf_Lighting_Before.png"
+                alt="LaFiere bridge after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle Mine vs real version
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Game version
+        </span>
+    </button>
+			</div>
+			<figcaption><b>03 /  Lighting</b> This is just a small room I changed, but I love how it came out</figcaption></figure>
+			</div>
+			<div class="case-callout"><span>PLAYTESTING / ITERATION</span><p><strong>A fix can solve one problem and create another.</strong> I added boxes to stop players climbing onto a roof, but the boxes introduced an unfair sightline. Rather than simply remove them, I adjusted the surrounding sightlines so the position stayed useful from one angle but left players exposed from others. LaFiere gave me the most direct experience with community playtesting. I learned to separate urgent functional issues, like missing collision or broken jumps, from more subjective feedback. Comments about visibility, color, or unclear deaths often pointed to an underlying problem that needed to be understood before changing the level.</p></div>
+		</section>
+
+		<section class="map-case-section" id="carentan">
+			<div class="map-section-heading">
+				<div><p class="section-kicker">MAP DESIGN / 02</p><h2>Carentan<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">A shared restoration and polish pass where I focused on map functionality, building spaces, and player traversal while coordinating changes with another developer.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Working in parallel</h3><p>I moved from LaFiere to help another developer with Carentan. Because we were both working in the same level, we coordinated through GitHub and avoided editing the same map files at the same time. We split the work by focus: my coworker handled the restoration of individual assets, particularly Carentan Manor, while I concentrated on the surrounding map cleanup and gameplay polish.</p></div>
+				<div><h3>Map cleanup and player flow</h3><p>My work included repairing missing collision and broken textures, restoring doors and spawns, and refining interior lighting and building layouts. I also adjusted spaces to reduce unfair positions and improve movement: railings blocked strong camping spots inside buildings, while shrubbery and props gave the Allied team more cover when crossing exposed fields.</p></div>
+			</div>
+			<div class="case-gallery">
+				<figure class="media-figure media-figure-wide"><div class="media-placeholder image-slideshow"
+     data-image-slideshow
+     role="group"
+     aria-label="LaFiere bridge image gallery">
+
+    <div class="slideshow-viewport">
+        <img class="slideshow-slide is-active"
+             src="images/chokepoint/car01.png"
+             alt="LaFiere bridge overview">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/car02.png"
+             alt="LaFiere bridge from the Allied approach">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/car08.png"
+             alt="LaFiere bridge close-up showing brickwork">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/car09.png"
+             alt="LaFiere bridge surrounding gameplay area">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/car05.png"
+             alt="LaFiere bridge during a multiplayer match">
+    </div>
+
+    <button class="slideshow-image-button"
+            type="button"
+            aria-label="Show next image">
+        <span class="slideshow-hint">
+            Click to browse images
+        </span>
+    </button>
+
+    <button class="slideshow-control slideshow-prev"
+            type="button"
+            aria-label="Previous image">‹</button>
+
+    <button class="slideshow-control slideshow-next"
+            type="button"
+            aria-label="Next image">›</button>
+
+    <span class="slideshow-counter" aria-live="polite">
+        1 / 5
+    </span>
+</div>
+<figcaption><b>01 / Route and objective layout</b>Some glamour shots of the work I did on Carentan</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+            data-first-label="Manor Lighting"
+    data-second-label="Train Station Lighting"
+    data-hint="Click to toggle images"
+        aria-pressed="false"
+        aria-label="Click to toggle images">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/car04.png"
+                alt="LaFiere bridge before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/car07.png"
+                alt="LaFiere bridge after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle Mine vs real version
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Game version
+        </span>
+    </button>
+			</div>
+			<figcaption><b>02 / Interior lighting and layout</b>One of the fun shots of the inside of Carentan Manor</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+        aria-pressed="false"
+            data-first-label="Farm road Combat"
+    data-second-label="City Combat"
+    data-hint="Click to toggle images"
+        aria-label="Toggle before and after images of the LaFiere bridge">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/car06.png"
+                alt="LaFiere bridge before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/car03.png"
+                alt="LaFiere bridge after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle Mine vs real version
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Game version
+        </span>
+    </button>
+			</div><figcaption><b>03 / Traversal and cover</b> This map had a fun mixup of farm combat and city combat, which made for a fun blend of distinct gameplay</figcaption></figure>
+			</div>
+			<div class="case-callout"><span>SHARED LEVEL WORKFLOW</span><p><strong>Clear ownership kept the shared map moving.</strong> We divided the work by focus and coordinated map-file edits through GitHub so our changes did not conflict. That allowed the asset-restoration pass and my broader cleanup of level functionality, interiors, and player routes to move forward in parallel.</p></div>
+		</section>
+
+		<section class="map-case-section" id="eglise">
+			<div class="map-section-heading">
+				<div><p class="section-kicker">MAP DESIGN / 03</p><h2>Eglise<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">The most complex of the three maps: a nighttime lighting overhaul, a restored plane-and-parachute spawn, and balance changes to an opening objective that repeatedly stalled attackers.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Lighting and restoration</h3><p>Eglise was the most difficult map I had worked on. Its move from Unreal Engine 4 to Unreal Engine 5 required a major lighting overhaul, and it was my first nighttime environment. I needed to preserve the dark atmosphere without creating pitch-black hiding spots, while keeping building interiors readable without simply brightening the whole map. I also handled asset cleanup and level-design fixes around key areas, including the church, mansion, and apple farm.</p></div>
+				<div><h3>Restoring the spawn and fixing the opening</h3><p>The attacking team enters Eglise by jumping from a plane and parachuting into the map. I restored that sequence and fixed several related issues: player collisions inside the plane caused bottlenecks, players could fire while parachuting, and a landing bug could change the weapon in the player's hands to a fully automatic version instead of restoring the correct loadout. Playtests exposed a larger flow problem: attackers faced their normal respawn timer plus roughly 30 seconds in the air, giving defenders time to set up. If defenders then recaptured the first objective, attackers could be sent through that same delay again and struggle to regain momentum.</p></div>
+			</div>
+			     <div class="case-gallery">
+                <figure class="media-figure media-figure-wide"><div class="media-placeholder image-slideshow"
+     data-image-slideshow
+     role="group"
+     aria-label="LaFiere bridge image gallery">
+
+    <div class="slideshow-viewport">
+        <img class="slideshow-slide is-active"
+             src="images/chokepoint/eg01.png"
+             alt="LaFiere bridge overview">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/eg02.png"
+             alt="LaFiere bridge from the Allied approach">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/eg07.png"
+             alt="LaFiere bridge close-up showing brickwork">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/eg08.png"
+             alt="LaFiere bridge surrounding gameplay area">
+
+        <img class="slideshow-slide"
+             src="images/chokepoint/eg05.png"
+             alt="LaFiere bridge during a multiplayer match">
+    </div>
+
+    <button class="slideshow-image-button"
+            type="button"
+            aria-label="Show next image">
+        <span class="slideshow-hint">
+            Click to browse images
+        </span>
+    </button>
+
+    <button class="slideshow-control slideshow-prev"
+            type="button"
+            aria-label="Previous image">‹</button>
+
+    <button class="slideshow-control slideshow-next"
+            type="button"
+            aria-label="Next image">›</button>
+
+    <span class="slideshow-counter" aria-live="polite">
+        1 / 5
+    </span>
+</div>
+<figcaption><b>01 / Environment restoration</b> Show how the main routes and structures remain readable without losing the dark atmosphere.</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+        aria-pressed="false"
+            data-first-label="Current lighting"
+    data-second-label="Previous lighting"
+    data-hint="Click to toggle images"
+        aria-label="Toggle before and after images of the LaFiere bridge">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/eg03.png"
+                alt="LaFiere bridge before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/eg09.png"
+                alt="LaFiere bridge after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle Mine vs real version
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Game version
+        </span>
+    </button>
+            </div><figcaption><b>02 / Lighting Challenges</b> When first being handed the map the lighting was completely broken to the point where you couldn't see anything, so one of the major hurtles was fixing that while creating my first nighttime map.</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder before-after-frame">
+    <button
+        type="button"
+        class="before-after-toggle"
+        data-before-after-toggle
+        aria-pressed="false"
+            data-first-label="Exterior lighting"
+    data-second-label="Interior lighting"
+    data-hint="Click to toggle images"
+        aria-label="Toggle before and after images of the LaFiere bridge">
+
+        <span class="before-after-images">
+            <img
+                class="before-after-image before-after-before"
+                src="images/chokepoint/eg04.png"
+                alt="LaFiere bridge before restoration"
+                loading="lazy">
+
+            <img
+                class="before-after-image before-after-after"
+                src="images/chokepoint/eg06.png"
+                alt="LaFiere bridge after restoration"
+                loading="lazy"
+                aria-hidden="true">
+        </span>
+
+        <span class="before-after-hint">
+            Click to toggle Mine vs real version
+        </span>
+
+        <span class="before-after-label" aria-hidden="true">
+            Game version
+        </span>
+    </button>
+            </div><figcaption><b>03 / Interior V.S. Exterior</b>One of the big challenges I faced was having a fun balance between the darkness of the night sky, and the brightness of the lit up buildings and objectives</figcaption></figure>
+			</div>
+			<div class="case-callout"><span>PLAYTESTING / BALANCE CHANGES</span><p><strong>The solution had to address the spawn loop as well as the objective.</strong> Working with the team and playtesters, I helped shape two spawn-rule changes: after the first five minutes, attackers switch to ground spawns; once they capture the first objective, parachuting is disabled for the rest of the match. I also adjusted the objective area to give attackers more protected ground and move the main fight toward the apple farm, rather than leaving them exposed in the bushes, around cars, and along the dirt-road approaches. In later playtests, the changes were well received and the attacking team's win rate improved considerably. Before the changes, attackers often struggled to get beyond the second objective.</p></div>
+		</section>
+
+		<section class="systems-case-section" id="gameplay-systems">
+			<div class="map-section-heading">
+				<div><p class="section-kicker">GAMEPLAY IMPLEMENTATION / 04</p><h2>Under the hood<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">A few examples of the gameplay systems I've implemented and debugged in Unreal Engine 5.</p>
+			</div>
+			<div class="system-detail-grid">
+				<article class="system-detail">
+					<p class="section-kicker">SYSTEM 01</p><h3>Networked door interactions</h3>
+					<p>Built a reusable door interaction system with animation timelines and replicated state. The system needed to remain consistent for connected players, including players joining after the door had already changed state.</p>
+					<p class="system-tech">UNREAL BLUEPRINTS · REPLICATION · ANIMATION TIMELINES</p>
+				</article>
+				<article class="system-detail">
+					<p class="section-kicker">SYSTEM 02</p><h3>Multiplayer state synchronization</h3>
+					<p>Reworked state synchronization using RepNotify-driven updates instead of relying on multicast-based animation as the source of truth. This addressed desynchronization and improved consistency for late-joining players.</p>
+					<p class="system-tech">C++ · BLUEPRINTS · REPNOTIFY · SERVER AUTHORITY</p>
+				</article>
+				<article class="system-detail">
+					<p class="section-kicker">SYSTEM 03</p><h3>Trace-based mantling</h3>
+					<p>Implemented a mantling system using trace-based detection and smooth movement interpolation. Focused on reliable detection and handling edge cases caused by inconsistent geometry and player positioning.</p>
+					<p class="system-tech">UNREAL ENGINE 5 · C++ / BLUEPRINTS · TRACES</p>
+				</article>
+			</div>
+			<div class="case-callout"><span>TECHNICAL NOTE</span><p>The biggest challenge with restoring these systems hasn't necessarily been implementing the features themselves. Because the previous team left midway through the migration from UE4 to UE5, many systems were in an uncertain state. Some were only partially implemented, others hadn't been started, and some had worked previously but were broken by the migration. Before making changes, I had to work through the existing Blueprints and code to understand the original intent, identify which plugins each system depended on, trace how those dependencies interacted with the rest of the game's systems, and determine where the integration had gone wrong.
+
+			This process has strengthened my ability to navigate unfamiliar codebases and understand code written by other developers. More importantly, it's taught me to approach complex technical tasks methodically: investigate before changing anything, trace dependencies rather than looking at systems in isolation, distinguish incomplete implementations from integration regressions, and test changes within the larger gameplay flow. I've learned that restoring a system isn't just about getting it working again; it's about understanding how it was intended to work and making sure the fix doesn't introduce problems elsewhere.</p></div>
+		</section>
+
+		<section class="case-reflection content-narrow">
+			<p class="section-kicker">WHAT I TOOK AWAY</p>
+			<h2>Design doesn't stop when the level looks finished.</h2>
+			<p>Across LaFiere, Carentan, and Eglise, I became more comfortable working inside an existing Unreal project, coordinating changes with another developer, and solving map problems at several levels—from broken assets and collisions to sightlines, spawn timing, and objective balance. The biggest lesson was to treat playtest feedback as evidence of a problem, not always as the solution. I learned to look at what players were experiencing, identify the cause, and test an adjustment against the flow of the full match.</p>
+		</section>
+
+		<div class="case-next-project"><a href="index.html#selected-work">← Back to selected work</a><a href="work.html">Browse all projects →</a></div>
+	</main>
+
+	<footer id="contact" class="site-footer"><div class="page-width footer-content"><div><p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p><h2>Let's make a game.</h2></div><div class="footer-contact-links"><a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a><a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="footer-bottom"><span>Eric Laputka · Technical Game Designer</span><a href="#top">Back to top ↑</a></div></div></footer>
+
+	<script>
+document.querySelectorAll("[data-before-after-toggle]").forEach(toggle => {
+    const firstImage = toggle.querySelector(".before-after-before");
+    const secondImage = toggle.querySelector(".before-after-after");
+    const label = toggle.querySelector(".before-after-label");
+    const hint = toggle.querySelector(".before-after-hint");
+
+    if (!firstImage || !secondImage || !label) return;
+
+    // Get custom labels from HTML
+    const firstLabel = toggle.dataset.firstLabel || "Before";
+    const secondLabel = toggle.dataset.secondLabel || "After";
+    const hintText = toggle.dataset.hint || "Click to toggle before and after";
+
+    // Set initial text
+    label.textContent = firstLabel;
+
+    if (hint) {
+        hint.textContent = hintText;
+    }
+
+    toggle.addEventListener("click", () => {
+        const showingSecond = !toggle.classList.contains("show-after");
+
+        toggle.classList.toggle("show-after", showingSecond);
+        toggle.setAttribute("aria-pressed", String(showingSecond));
+
+        firstImage.setAttribute("aria-hidden", String(showingSecond));
+        secondImage.setAttribute("aria-hidden", String(!showingSecond));
+
+        label.textContent = showingSecond ? secondLabel : firstLabel;
+    });
+});
+</script>
+
+
+<script>
+document.querySelectorAll("[data-image-slideshow]").forEach(slideshow => {
+    const slides = Array.from(
+        slideshow.querySelectorAll(".slideshow-slide")
+    );
+
+    const imageButton = slideshow.querySelector(".slideshow-image-button");
+    const prevButton = slideshow.querySelector(".slideshow-prev");
+    const nextButton = slideshow.querySelector(".slideshow-next");
+    const counter = slideshow.querySelector(".slideshow-counter");
+
+    if (!slides.length || !imageButton || !prevButton ||
+        !nextButton || !counter) return;
+
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            const active = i === currentIndex;
+
+            slide.classList.toggle("is-active", active);
+            slide.setAttribute("aria-hidden", String(!active));
+        });
+
+        counter.textContent =
+            `${currentIndex + 1} / ${slides.length}`;
+    }
+
+    imageButton.addEventListener("click", () => {
+        showSlide(currentIndex + 1);
+    });
+
+    nextButton.addEventListener("click", () => {
+        showSlide(currentIndex + 1);
+    });
+
+    prevButton.addEventListener("click", () => {
+        showSlide(currentIndex - 1);
+    });
+
+    showSlide(0);
+});
+</script>
+
+</body>
+</html>

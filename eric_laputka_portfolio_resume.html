@@ -1,217 +1,418 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-		<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" type="text/css" href="css/eric_laputka_portfolio.css">
-	<link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css">
-	<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-	<title>Eric Laputka Resume Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eric Laputka — Technical Game Designer. Professional experience, project experience, technical skills, and education.">
+  <title>Resume — Eric Laputka</title>
+  <link rel="stylesheet" href="css/eric_laputka_portfolio.css">
+  <link rel="stylesheet" href="css/portfolio-enhancements.css">
+  <link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --resume-forest: #004238;
+      --resume-teal: #00947c;
+      --resume-mint: #A7D1C9;
+      --resume-ink: #444444;
+      --resume-muted: #668178;
+      --resume-line: rgba(0, 66, 56, .18);
+      --resume-paper: #ffffff;
+      --resume-ground: #F2F2F2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body.resume-page {
+      margin: 0;
+      background: var(--resume-ground);
+      color: var(--resume-ink);
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 1000;
+      padding: 10px 14px; background: white; color: var(--resume-forest);
+    }
+    .skip-link:focus { left: 12px; }
+    /* Shared portfolio header styling. Kept in sync with the case-study pages. */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 32px; padding: 15px max(24px, calc((100vw - 1160px) / 2));
+      background: rgba(167, 209, 201, .96);
+      box-shadow: 0 3px 16px rgba(0, 66, 56, .13);
+      backdrop-filter: blur(12px);
+    }
+    .site-header .site-brand {
+      display: flex; flex: 0 0 auto; flex-direction: column;
+      width: auto; margin: 0; color: var(--resume-forest);
+      font-family: clarendon-urw, Georgia, serif;
+      font-size: clamp(25px, 2.6vw, 34px); font-weight: 700; line-height: 1.05;
+    }
+    .site-header .site-brand a { color: inherit; text-decoration: none; }
+    .site-header .site-brand span {
+      margin-top: 5px; color: #24766a; font-family: 'Roboto', Arial, sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .site-header nav { flex: 0 1 auto; }
+    .site-header nav ul {
+      display: flex; flex-wrap: wrap; justify-content: flex-end;
+      gap: 5px; margin: 0; padding: 0; list-style: none;
+    }
+    .site-header nav li { display: block; }
+    .site-header nav li a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; margin: 0; padding: 7px 12px;
+      border-radius: 5px; color: var(--resume-forest);
+      font-family: 'Roboto', Arial, sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .site-header nav li a:hover,
+    .site-header nav li a.current-page {
+      transform: translateY(-1px); background: var(--resume-teal); color: #fff;
+    }
+    .resume-wrap { width: min(100% - 36px, 1020px); margin: 42px auto 72px; }
+    .resume-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; margin: 0 auto 14px; max-width: 900px;
+    }
+    .resume-toolbar p {
+      margin: 0; color: var(--resume-muted); font-size: 10px;
+      font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .download-link {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 15px; border: 1px solid var(--resume-teal);
+      border-radius: 3px; background: var(--resume-forest); color: white;
+      font-size: 11px; font-weight: 700; letter-spacing: .04em;
+      text-decoration: none; transition: background .2s ease, transform .2s ease;
+    }
+    .download-link:hover { background: var(--resume-teal); transform: translateY(-1px); }
+    .resume-sheet {
+      max-width: 900px; margin: 0 auto; padding: 48px 58px 52px;
+      background: var(--resume-paper); border: 1px solid #d7e1dc;
+      box-shadow: 0 16px 48px rgba(21, 65, 55, .09);
+    }
+    header.resume-heading {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 auto !important;
+      padding-bottom: 22px;
+      float: none !important;
+      text-align: center !important;
+      border-bottom: 2px solid var(--resume-forest);
+    }
+    header.resume-heading > * {
+      float: none !important;
+      width: 100%;
+      text-align: center !important;
+    }
+    header.resume-heading h1 {
+      display: block !important;
+      width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      float: none !important;
+      text-align: center !important;
+    }
+    header.resume-heading .eyebrow { display: block; }
+    header.resume-heading .contact-line {
+      display: flex; justify-content: center; align-items: center;
+      flex-wrap: wrap; text-align: center !important;
+    }
+    .resume-heading .eyebrow {
+      margin: 0 0 8px; color: var(--resume-teal);
+      font-size: 9px; font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .resume-heading h1 {
+      margin: 0; color: var(--resume-forest);
+      font-size: clamp(30px, 5vw, 42px); line-height: 1.05;
+      letter-spacing: -.055em; font-weight: 700;
+    }
+    .resume-heading .role {
+      margin: 7px 0 13px; color: #45645b;
+      font-size: 15px; font-weight: 500;
+    }
+    .contact-line {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 5px 14px; color: var(--resume-muted); font-size: 10px;
+    }
+    .contact-line a { color: var(--resume-teal); text-decoration: none; }
+    .contact-line a:hover { text-decoration: underline; }
+    .resume-section { margin-top: 23px; break-inside: auto; }
+    .resume-section > h2 {
+      display: flex; align-items: center; gap: 12px;
+      margin: 0 0 12px; color: var(--resume-forest);
+      font-size: 13px; line-height: 1.2; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .resume-section > h2::after {
+      content: ""; flex: 1; height: 1px; background: var(--resume-line);
+    }
+    .summary {
+      margin: 0; color: #3c514a; font-size: 12px; line-height: 1.75;
+    }
+    .entry { margin: 0 0 17px; break-inside: avoid; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 1px;
+    }
+    .entry h3 {
+      margin: 0; color: #1e5c50; font-size: 14px;
+      line-height: 1.35; font-weight: 700;
+    }
+    .entry .date {
+      color: var(--resume-muted); font-size: 10px;
+      font-weight: 700; white-space: nowrap;
+    }
+    .entry .position {
+      margin: 1px 0 6px; color: #536b62;
+      font-size: 11px; font-style: italic; font-weight: 700;
+    }
+    .entry ul {
+      margin: 0; padding-left: 17px; color: #344840;
+      font-size: 10.5px; line-height: 1.55;
+    }
+    .entry li { padding-left: 1px; margin: 0 0 3px; }
+    .entry li::marker { color: var(--resume-teal); }
+    .skills-list { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 24px; }
+    .skill-row {
+      margin: 0; color: #42564e; font-size: 10.5px; line-height: 1.55;
+    }
+    .skill-row strong { color: var(--resume-forest); }
+    .education-entry { margin: 0; }
+    .education-entry strong { display: block; color: #1e5c50; font-size: 13px; }
+    .education-entry span { color: var(--resume-muted); font-size: 11px; }
+    .achievement-list { margin: 0; padding: 0; list-style: none; }
+    .achievement-list li {
+      position: relative; margin: 0 0 7px; padding-left: 13px;
+      color: #40554d; font-size: 10.5px; line-height: 1.55;
+    }
+    .achievement-list li::before {
+      content: ""; position: absolute; left: 0; top: .58em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--resume-teal);
+    }
+    .achievement-list strong { color: var(--resume-forest); }
+    .resume-footer {
+      display: flex; justify-content: space-between; gap: 16px;
+      max-width: 900px; margin: 15px auto 0; color: #71827b;
+      font-size: 10px;
+    }
+    .resume-footer a { color: var(--resume-teal); text-decoration: none; }
+    @media (max-width: 680px) {
+      .site-header {
+        position: relative; flex-direction: column; align-items: flex-start;
+        gap: 13px; padding: 14px 17px;
+      }
+      .site-header .site-brand { font-size: 27px; }
+      .site-header nav { width: 100%; }
+      .site-header nav ul { justify-content: flex-start; gap: 3px; }
+      .site-header nav li a { min-height: 34px; padding: 6px 9px; font-size: 11px; }
+      .site-header nav li a:hover, .site-header nav li a.current-page { font-size: 11px; }
+    }
+    @media (max-width: 700px) {
+      .resume-wrap { width: min(100% - 20px, 900px); margin: 24px auto 42px; }
+      .resume-toolbar { align-items: flex-start; flex-direction: column; }
+      .resume-sheet { padding: 30px 23px 34px; }
+      .entry-head { display: block; }
+      .entry .date { display: block; margin-top: 2px; }
+      .skills-list { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media print {
+      @page { size: letter; margin: .48in; }
+      body.resume-page { background: #fff; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .site-header, .resume-toolbar, .resume-footer, .site-footer, .skip-link { display: none !important; }
+      .resume-wrap { width: 100%; margin: 0; }
+      .resume-sheet {
+        max-width: none; padding: 0; border: 0; box-shadow: none;
+        background: #fff;
+      }
+      .resume-heading { padding-bottom: 12px; }
+      .resume-heading h1 { font-size: 28pt; }
+      .resume-section { margin-top: 15px; }
+      .resume-section > h2 { margin-bottom: 8px; font-size: 10pt; }
+      .summary { font-size: 9pt; }
+      .entry { margin-bottom: 11px; }
+      .entry h3 { font-size: 10pt; }
+      .entry .position { font-size: 8.5pt; margin-bottom: 3px; }
+      .entry ul, .skill-row, .achievement-list li { font-size: 8pt; line-height: 1.35; }
+      .entry li { margin-bottom: 1px; }
+      .contact-line { font-size: 8pt; }
+      a { color: inherit !important; text-decoration: none !important; }
+    }
+  </style>
 </head>
-<body>
+<body class="resume-page">
+  <a class="skip-link" href="#main">Skip to resume</a>
+  <div id="top" class="site-header">
+    <header class="site-brand"><a href="index.html">Eric Laputka</a><span>Technical Game Designer</span></header>
+    <nav aria-label="Main navigation"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="work.html">My Work</a></li>
+      <li><a href="eric_laputka_portfolio_resume.html" class="current-page" aria-current="page">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
 
-		<div id="head">
-<header>Eric Laputka</header>
+  <main id="main" class="resume-wrap">
+    <div class="resume-toolbar">
+      <p>Resume / Professional Experience</p>
+      <a class="download-link" href="images/resume.pdf" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">↓</span> Download PDF Resume
+      </a>
+    </div>
 
-	<nav>
-		<ul>
-		<li><a href="index.html">Home</a></li>
- 		<li><a href="index.html#work">Projects</a></li>
- 		<li><a href="eric_laputka_pizzatime_breakdown.html">Pizza Time Devlog</a></li>
- 		<li><a href="eric_laputka_portfolio_resume.html">Resume</a></li>
- 		</ul>
+    <article class="resume-sheet">
+      <header class="resume-heading">
+        <p class="eyebrow">Portfolio · Resume</p>
+        <h1>Eric Laputka</h1>
+        <p class="role">Technical Game Designer</p>
+        <div class="contact-line">
+          <span>NY/NJ Area</span><span aria-hidden="true">|</span>
+          <a href="tel:+19083001572">908-300-1572</a><span aria-hidden="true">|</span>
+          <a href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <a href="https://ericlaputka.com">ericlaputka.com</a><span aria-hidden="true">|</span>
+          <a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">linkedin.com/in/eric-laputka</a>
+        </div>
+      </header>
 
+      <section class="resume-section">
+        <h2>Professional Summary</h2>
+        <p class="summary">Technical Game Designer with 6+ years of experience designing, prototyping, implementing, and iterating gameplay systems in Unity and Unreal Engine. Combines hands-on C#/C++ and Blueprint development with strong game design fundamentals across gameplay mechanics, AI, progression, UI, multiplayer, and level design. Experience taking features from concept through implementation, debugging, playtesting, and refinement while collaborating across design, art, and engineering.</p>
+      </section>
 
+      <section class="resume-section">
+        <h2>Professional Experience</h2>
 
-	</nav>
-		</div>
+        <div class="entry">
+          <div class="entry-head"><h3>Playnet Inc.</h3><span class="date">August 2023 – Present</span></div>
+          <p class="position">Technical Game Designer / Game Developer</p>
+          <ul>
+            <li>Designed, owned, and iterated multiplayer gameplay spaces in Unreal Engine 5, shaping player flow, sightlines, traversal routes, encounter pacing, and combat readability through direct community playtesting.</li>
+            <li>Implemented and debugged networked gameplay systems using C++ and Blueprints, including server-authoritative interactions, replicated doors, and traversal mechanics.</li>
+            <li>Reworked multiplayer state synchronization using RepNotify-based logic, eliminating desynchronization issues associated with multicast-driven state changes.</li>
+            <li>Built and refined a scalable door interaction system supporting animation timelines, replicated state, and consistent behavior for late-joining players.</li>
+            <li>Implemented a trace-based mantling system with movement interpolation and edge-case handling for inconsistent geometry and player positioning.</li>
+            <li>Diagnosed and optimized gameplay and networking performance, contributing to a 20% reduction in server infrastructure costs through system and networking optimization.</li>
+            <li>Created and optimized environment assets in Blender and Substance Painter, reworked existing content, reduced polygon counts, and corrected collision and hitbox issues for real-time gameplay.</li>
+            <li>Collaborated across design, programming, and art to translate gameplay goals into production-ready implementations.</li>
+            <li>Contributed to the revival and launch of a Steam multiplayer title that surpassed 40,000 wishlists while iterating gameplay and environments through community playtesting.</li>
+          </ul>
+        </div>
 
-<section class="show-reel">
-	 		<h2><a href="images/resume.pdf">Resume</a></h2>
-		<hr>
-</section>
-	<div id="res">
-		
-		<div class="sect">
-			<h1>Eric Laputka</h1>
-			<p class="linkedin">NY/NJ Area | eric.laputka.gamedev@gmail.com | 908-300-1572 | <a href="https://www.linkedin.com/in/eric-laputka">www.linkedin.com/in/eric-laputka</a></p>
-		</div>
+        <div class="entry">
+          <div class="entry-head"><h3>LightBear Software</h3><span class="date">February 2025 – Present</span></div>
+          <p class="position">Application Designer / Developer</p>
+          <ul>
+            <li>Designed and shipped 3 interactive educational games for iOS using Swift and Xcode, each averaging 4.3+ stars with 40+ reviews.</li>
+            <li>Designed and implemented a tile-based gameplay framework supporting single, double, and triple grapheme interactions for phonics-based gameplay.</li>
+            <li>Built a reusable drag-and-drop interaction system with gesture handling, collision detection, tile pairing, snapping, validation, and contextual feedback.</li>
+            <li>Designed a procedural layout system that guarantees non-overlapping tile placement while adapting to different screen sizes and device configurations.</li>
+            <li>Refactored legacy interaction and UI systems, reducing code duplication by approximately 40–50% and simplifying future feature development.</li>
+            <li>Improved grapheme parsing and phoneme matching through prioritized pattern recognition, reducing implementation complexity by approximately 60%; collaborated with educators and designers to translate learning goals into responsive gameplay interactions across iPhone and iPad.</li>
+          </ul>
+        </div>
 
+        <div class="entry">
+          <div class="entry-head"><h3>Pyrebug Studios</h3><span class="date">March 2020 – January 2024</span></div>
+          <p class="position">Game Designer / Technical Designer</p>
+          <ul>
+            <li>Designed, prototyped, and implemented gameplay systems in Unity using C# across 3 projects and 1 released title.</li>
+            <li>Built gameplay systems including AI state machines, inventory, UI, progression, movement, and interaction mechanics within 3–5-person multidisciplinary teams.</li>
+            <li>Designed and built a VR tower defense level, creating level layouts, enemy routes, supporting assets, and interactions around VR spatial awareness, player comfort, and readability.</li>
+            <li>Designed and implemented a rhythm-based cooking mechanic connecting timed player input, audiovisual feedback, inventory systems, and the overall order-to-delivery gameplay loop.</li>
+            <li>Designed and prototyped a card-driven tower defense system where player choices affected enemy waves, turret options, and gameplay conditions.</li>
+            <li>Implemented stamina-based movement and contributed to progression and leveling systems while iterating on pacing, difficulty, and player decision-making.</li>
+          </ul>
+        </div>
 
-		<div class="sect">
-			<p>Do it all game designer with multiple years in various roles looking for an opportunity to pursue my passion in game design.
-		</div>
+        <div class="entry">
+          <div class="entry-head"><h3>Mojmi</h3><span class="date">October 2023 – March 2024</span></div>
+          <p class="position">3D Character Artist / Technical Artist</p>
+          <ul>
+            <li>Created customizable 3D character assets and rigs for real-time applications, balancing visual quality with technical constraints.</li>
+            <li>Built stylized characters with animation, deformation, and runtime performance in mind.</li>
+            <li>Integrated assets into real-time pipelines and collaborated with developers to troubleshoot character interaction and improve asset usability.</li>
+          </ul>
+        </div>
+      </section>
 
-						<div id ="Employment" class="sect">
-			<h1>Employment</h1>
+      <section class="resume-section">
+        <h2>Project Experience</h2>
+        <div class="entry">
+          <div class="entry-head"><h3>University of Connecticut – EcoPeace Middle East</h3><span class="date">January 2022 – May 2022</span></div>
+          <p class="position">Lead Technical Designer / Environment Artist</p>
+          <ul>
+            <li>Led development of a real-time 3D Unity simulation recreating the Jordan River across 3 interactive locations, balancing environmental accuracy, usability, and performance.</li>
+            <li>Designed and implemented player movement, scene transitions, and environmental time-lapse mechanics in C#.</li>
+            <li>Built terrain using real-world heightmap data, Unity Terrain tools, and Substance workflows to create navigable environments grounded in real geography.</li>
+            <li>Designed environmental composition, lighting, and materials to support exploration, readability, and educational storytelling.</li>
+            <li>Managed GitHub workflows and coordinated development across a 6-person multidisciplinary team while translating weekly stakeholder feedback into design and technical changes.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><h3>University of Connecticut – Gatekeeper VR</h3><span class="date">January 2022 – May 2022</span></div>
+          <p class="position">Technical Designer / Unity VR Developer</p>
+          <ul>
+            <li>Prototyped interactive VR environments in Unity, integrating 3D video with real-time gameplay and scripted events.</li>
+            <li>Designed player movement, scene progression, camera behavior, and interactive moments using C#, Timeline, and Cinemachine.</li>
+            <li>Modeled and textured environment assets in 3ds Max and Substance Painter, including a saloon, cave, props, bridge, and environmental elements.</li>
+            <li>Optimized scenes for VR performance across HTC and Oculus hardware while maintaining visual quality and readability.</li>
+            <li>Iterated on environments and interactions based on frequent stakeholder feedback within a 3-person team.</li>
+          </ul>
+        </div>
+      </section>
 
-			<p><a><strong>Playnet Inc.</strong></a></p>
-			<p class="linkedin"><a href="https://www.wwiionline.com/general-7">WWII Online/Chokepoint</a>, Game Designer & Environmental Artist: 2023-Present</p>
-			<ul>
-				<li>Produced historically accurate levels while preserving proper game flow using the Unreal 5 Engine.</li>
-				<li>Modeled and textured new assets in addition to fixing broken models unfinished by the previous team.</li>
-				<li>Rebuilt key gameplay systems including in-game settings, and character customization</li>
-				<li>Debugging and fixing broken systems through blueprints and C++.</li>
-				<li>Collaborated with a small team of game industry veterans and juniors to pick up the pieces of a previous team.</li>
-				<li>Playtested with dedicated fans and team members to collect useful feedback on bugs and game flow.</li>
-			</ul>
-			<br>
+      <section class="resume-section">
+        <h2>Technical Skills</h2>
+        <div class="skills-list">
+          <p class="skill-row"><strong>Programming:</strong> C#, C++, Unreal Blueprints, Swift, GDScript, Lua</p>
+          <p class="skill-row"><strong>Game Engines:</strong> Unity, Unreal Engine 5, Godot, Roblox Studio</p>
+          <p class="skill-row"><strong>Game Design:</strong> Gameplay Systems, Technical Design, Systems Design, Level Design, Prototyping, Player Progression, Game Feel, UI/UX</p>
+          <p class="skill-row"><strong>Technical:</strong> Multiplayer &amp; Replication, AI Systems, Procedural Systems &amp; Layout, Performance Optimization, Debugging</p>
+          <p class="skill-row"><strong>3D &amp; Content:</strong> Blender, 3ds Max, Substance Painter, Adobe Creative Suite</p>
+          <p class="skill-row"><strong>Development:</strong> Git, Perforce, Jira, Confluence, Xcode</p>
+        </div>
+      </section>
 
-						<p><a><strong>Light Bear Software</strong></a></p>
-			<p class="linkedin"><a href="https://lightbearsoftware.com/index.php/games/">Various Projects</a>, Developer/Programmer 2025-Present</p>
-			<ul>
-				<li>Developed, published, and maintained three iOS applications using Swift and Xcode, 
-all with an average rating of 4.3 and 40+ reviews per app.</li>
-				<li>Designed and implemented user interfaces, layout systems, game mechanics, and 
-persistent save functionality to enhance user experience and engagement.</li>
-				<li>Collaborated with educators, artists, and fellow developers to design engaging, 
-educational experiences tailored for children.</li>
-				<li>Refactored and debugged legacy code to improve performance, user retention, and 
-overall app stability.</li>
-				<li>Integrated feedback from users and testers to guide updates and feature 
-enhancements.</li>
-				<li>Contributed to every stage of development—from concept and prototyping to release 
-and post-launch updates.</li>
-			</ul>
-			<br>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p class="education-entry"><strong>University of Connecticut</strong><span>BFA, Digital Media &amp; Game Design | 2018 – 2022</span></p>
+      </section>
 
+      <section class="resume-section">
+        <h2>Leadership &amp; Achievements</h2>
+        <ul class="achievement-list">
+          <li><strong>UConn Game Design Club:</strong> Vice President (2021–2022): Mentored students in Unity, C#, and game design; organized industry guest speakers and technical workshops; supported club operations and member activities.</li>
+          <li><strong>Haskins Family Foundation:</strong> Volunteer (2022–Present): Created 3D animations and interactive visual content using Blender and Unreal Engine 5.</li>
+          <li><strong>UConn BFA Showcase Award Winner, 2022:</strong> Senior Thesis, Pizza Time.</li>
+          <li><strong>8 Game Jams:</strong> Average placement in the top 20% of submitted games.</li>
+        </ul>
+      </section>
+    </article>
 
-			<p><a><strong>Pyrebug Studios</strong></a></p>
-			<p class="linkedin"><a href="https://pyrebug.com">Various Projects</a>, Game Designer: 2020-2024</p>
-			<ul>
-				<li>Developed multiple game prototypes, iterating on mechanics, gameplay, and features based on feedback, playtesting, and design goals.</li>
-				<li>Created detailed game design documents (GDDs), outlining core mechanics, narratives, player progression, and visual aesthetics, ensuring a cohesive vision for each project.</li>
-				<li>Collaborated closely with artists, developers, and other designers to bring ideas from concept to completion, enhancing teamwork and cross-disciplinary communication skills.</li>
-				<li>Gained hands-on experience with various design tools and game engines, continuously improving game design expertise through rapid prototyping and iteration.</li>
-				<li>Gained hands-on experience with various design tools and game engines, continuously improving game design expertise through rapid prototyping and iteration.</li>
-			</ul>
-			<br>
+    <div class="resume-footer">
+      <span>Eric Laputka · Technical Game Designer</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </main>
 
-			<p><a><strong>Mojmi</strong></a></p>
-			<p><a>Mojmi, 3D Modeling, Application Designer: 2023-2024</a></p>
-			<ul>
-				<li>Collaborated with founders Charley Macedo and Nima Badizadegan to develop a prototype for a cutting-edge application aimed at being the next Bitmoji, emphasizing user customization and real-time interaction.
-</li>
-				<li>Designed and rigged customizable 3D faces, ensuring compatibility with software such as Nvidia’s Audio-to-Face and our custom-built application, allowing for dynamic, real-time facial expressions and speech synchronization.
-</li>
-				<li>Developed high-realism prototype characters using Character Creator 4, focusing on enhancing user engagement and immersion through detailed character design.
-</li>
-				<li>Played a key role in weekly team collaborations, delivering functional test models based on iterative feedback loops from venture capitalists, demonstrating adaptability and responsiveness to evolving project needs</li>
-			</ul>
-			<br>
-			
-			<p><a><strong>EcoPeace Middle East</strong></a></p>
-			<p class="linkedin"><a href="https://wisdomofwaterproje.wixsite.com/wowproject/explore">Wisdom of Water</a>, Lead Game Designer: 2022</p>
-			<ul>
-				<li>Led a multi-disciplinary team to develop an interactive simulation of the Jordan River, representing three distinct locations, within a 4-month deadline.</li>
-				<li>Designed and implemented a software simulation model and a highly detailed 3D map, ensuring both educational value and engaging user experience.</li>
-				<li>Collaborated closely with the client to gather requirements, providing iterative feedback and refining the project to meet client expectations.</li>
-				<li>Conducted landscape research and used height maps to create accurate terrain, maintaining realism while serving the project’s educational goals.</li>
-				<li>Recognized by both the client and team as a skilled leader and key contributor, fostering collaboration and innovation throughout the project.</li>
-			</ul>
-			<br>
-
-			<p><a><strong>The University of Connecticut</strong></a></p>
-			<p class="linkedin"><a href="https://vimeo.com/729093984">Gatekeeper</a>, Game Designer: 2022</p>
-			<ul>
-				<li>Developed Gatekeeper, an interactive Virtual Reality play, collaborating with two professors at the University of Connecticut.</li>
-				<li>Served as the lead level designer, coder, and 3D artist.</li>
-				<li>Utilized Unity engine and coded in C# to create a Virtual Reality experience.</li>
-				<li>Modeled the entire scene in 3DS Max and applied textures using Adobe Substance 3D Painter.</li>
-				<li>Integrated Unity’s tools and plugins. Ie as Post Processing and Cinemachine for polish and movement.</li>
-			</ul>
-			<br>
-
-			<p><a><strong>Somerville Super Saver</strong></a></p>
-			<p>Customer Service Associate: 2018-2022</p>
-			<ul>
-				<li>Provided exceptional customer service by assisting customers with product selection, addressing inquiries, and resolving issues, ensuring a positive shopping experience.</li>
-				<li>Enhanced communication and interpersonal skills through daily interactions with a diverse customer base, improving my ability to understand user needs and expectations.</li>
-				<li>Collaborated with team members to maintain store organization and product display, reinforcing my teamwork and problem-solving abilities.</li>
-			</ul>
-			<br>
-
-			<p><a><strong>Bridgewater Rec Department</strong></a></p>
-			<p>Camp Counselor: 2016-2020</p>
-			<ul>
-				<li>Led and organized daily activities for groups of 65 children, fostering creativity, teamwork, and engagement—skills directly applicable to designing immersive and interactive gameplay experiences.</li>
-				<li>Developed and implemented programs tailored to various age groups and interests, similar to designing game mechanics for different player demographics.</li>
-				<li>Facilitated conflict resolution and problem-solving, honing my ability to anticipate user challenges and design intuitive solutions within games.</li>
-				<li>Collaborated with fellow counselors and staff to ensure a safe, inclusive, and enjoyable environment, highlighting teamwork and coordination that is critical in game development projects.</li>
-				<li>Adapted quickly to changing conditions and participant needs, reinforcing flexibility and iterative thinking, valuable in the game design process.</li>
-			</ul>
-			<br>
-			
-			
-				
-		</div>
-
-			<div class="sect">
-			<h1>Games Produced</h1>
-			<div id="GamesProd">
-			<ul>
-				<li><strong>Pizza Time-</strong> Unity, C#, Blender</li>
-				<li><strong>Chokepoint</strong> Unreal 5, C++, Substance Painter, Blender, Github</li>
-				<li><strong>Wisdom of Water-</strong> Unity, C#, Substance Painter, 3DS Max, Github</li>
-			</ul>
-
-			<ul>
-
-				<li><strong>A Touch of Sugar-</strong> Godot, GSscript, Blender</li>
-				<li><strong>Match Breakers</strong> Unity, C#, Github</li>
-				<li><strong>Gatekeeper-</strong> Unity, C#, Substance Painter, 3DS Max, Github</li>
-			</ul>
-
-			<ul>
-				<li><strong>Scrapshoot-</strong> Unity, C#, Adobe Suite</li>
-				<li><strong>Beettalion-</strong> Unity, C#, Blender</li>
-				<li><strong>Castle Adventure-</strong> Roblox Studios, Lua</li>
-			</ul>
-		</div>
-	</div>
-
-		<div class="sect">
-			<h1>Education</h1>
-			<p>Bachelor of Fine Arts - Digital Media & Design with a concentration in Game Design - University of Connecticut - GPA of 3.72 - 2022</p>
-		</div>
-
-
-					<div class="sect">
-			<h1>Skills</h1>
-				<ul>
-				<li><strong>Hard Skills:</strong> Game Design, Playtesting, Prototyping, 3D, Software Development, Scripting, Team Leadership.</li>
-				<li><strong>Languages:</strong> C#, C++, Swift, JavaScript, Lua, HTML.</li>
-				<li><strong>Tools & Software:</strong> Unity, Unreal, XCode, Roblox, 3DS Max, Blender, Adobe Suite, Substance Painter, GitHub.</li>
-			</ul>
-		</div>
-
-		<div class="sect">
-			<h1>Achievements</h1>
-			<ul>
-			<li><strong>5 Game Jam's:</strong> Ranking top 10% in the 2 most recent Jams</li>
-			<li><strong>2022 UCONN BFA Showcase Award Winner:</strong> For the game <strong>Pizza Time</strong>.</li>
-			<li><strong>UCONN Game Design Club President:</strong> Showed leadership and passion by mentoring newcomers, managing the club, and creating networks.</li>
-			<li><strong>Haskins Family Foundation Volunteer:</strong> Combining creativity and leadership skills to support community outreach, inspire personal development, and contribute to programs promoting self-improvement while fostering stronger community engagement.</li>
-			</ul>
-		</div>
-
-
-
-
-
-
-				<div class="sect">
-			<h1>Contact</h1>
-			<p>+1 908-300-1572</p>
-			<p>eric.laputka.gamedev@gmail.com</p>
-			<p class="linkedin"><a href="https://www.linkedin.com/in/eric-laputka">www.linkedin.com/in/eric-laputka</a></p>
-
-			<div id="link"><p> <a href="images/resume.pdf">Click here for a PDF version of my resume</a></p></div>
-		</div>
-
-	</div>
-
- <footer><a href= "#head">Eric Laputka</a></footer>
-
+  <footer id="contact" class="site-footer">
+    <div class="page-width footer-content">
+      <div><p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p><h2>Let's make a game.</h2></div>
+      <div class="footer-contact-links">
+        <a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a>
+        <a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="footer-bottom"><span>Eric Laputka · Technical Game Designer</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>
