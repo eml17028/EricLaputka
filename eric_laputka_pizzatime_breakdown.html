@@ -1,190 +1,175 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" type="text/css" href="css/eric_laputka_portfolio.css">
-	<link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css">
-	<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-	<title>Pizza Time Breakdown</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A development breakdown of Pizza Time, Eric Laputka's 3D platformer built around time travel, food-themed worlds, and a shifting past and present.">
+  <title>Pizza Time — Eric Laputka</title>
+  <link rel="stylesheet" href="css/eric_laputka_portfolio.css">
+  <link rel="stylesheet" href="css/portfolio-enhancements.css">
+  <link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Pizza Time media uses the same case-study system, with real images and videos. */
+    .pizza-media { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; margin:26px 0 8px; }
+    .pizza-media .media-figure { min-width:0; overflow:hidden; border:1px solid var(--portfolio-line); border-radius:6px; background:#fff; box-shadow:0 5px 16px rgba(0,66,56,.06); }
+    .pizza-media .media-figure-wide { grid-column:1 / -1; }
+    .pizza-media img, .pizza-media video { display:block; width:100%; height:100%; max-height:560px; aspect-ratio:16 / 10; object-fit:contain; background:#e7eeeb; }
+    .pizza-media video { aspect-ratio:16 / 9; }
+    .pizza-media figcaption { padding:10px 12px; color:#65736d; font-size:10px; line-height:1.55; }
+    .pizza-media .media-figure-wide img { aspect-ratio:16 / 9; }
+    .pizza-section-copy { max-width:900px; }
+    .pizza-section-copy > p { color:var(--portfolio-ink); font-size:13px; line-height:1.9; }
+    .pizza-section-copy > p:first-of-type { margin-top:0; }
+    .pizza-note { margin-top:18px; padding:14px 17px; border-left:3px solid var(--portfolio-teal); background:#e4f0ed; color:#49615a; font-size:11px; line-height:1.7; }
+    @media(max-width:680px) {
+      .pizza-media { grid-template-columns:1fr; }
+      .pizza-media .media-figure-wide { grid-column:auto; }
+      .pizza-media img, .pizza-media video { max-height:none; }
+    }
+  </style>
 </head>
-<body>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-	<div id="head">
-<header>Eric Laputka</header>
+  <div id="head" class="site-header">
+    <header class="site-brand"><a href="index.html">Eric Laputka</a><span>Technical Game Designer</span></header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">My Work</a></li>
+        <li><a href="eric_laputka_portfolio_resume.html">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 
-	<nav>
-		<ul>
-		<li><a href="index.html">Home</a></li>
- 		<li><a href="index.html#work">Projects</a></li>
- 		<li><a href="eric_laputka_pizzatime_breakdown.html">Pizza Time Devlog</a></li>
- 		<li><a href="eric_laputka_portfolio_resume.html">Resume</a></li>
- 		</ul>
-	</nav>
+  <main id="main" class="case-study page-width">
+    <div class="case-breadcrumb">
+      <a href="index.html">Home</a><span>/</span><a href="work.html">My Work</a><span>/</span><span>Pizza Time</span>
+    </div>
 
-		</div>
+    <header class="case-hero">
+      <div class="case-hero-copy">
+        <p class="eyebrow">PERSONAL PROJECT · UCONN BFA SHOWCASE</p>
+        <h1>Pizza Time:<br><em>A Time-Travel Platformer</em></h1>
+        <p class="case-hero-lede">A 3D platformer built around a playful time-travel mechanic, food-themed worlds, and two different ways to move through the environment: a pizza man in the present and a ball of dough in the past.</p>
+        <div class="case-tag-row">
+          <span>Game Design</span><span>Gameplay Programming</span><span>3D Modeling & Animation</span><span>Unity</span>
+        </div>
+      </div>
+      <div class="case-hero-art media-placeholder media-placeholder-hero">
+<video muted autoplay loop playsinline preload="metadata" aria-label="Pizza Time gameplay clip">
+							<source src="video/time.mp4" type="video/mp4">
+						</video>      </div>
+    </header>
 
-			<div id="stages" class="ben">		
-				<ul>
-		<li><a href="#Proto">Prototype</a></li>
- 		<li><a href="#SenP">Senior Project</a></li>
- 		<li><a href="#Mid">Midterm</a></li>
- 		<li><a href="#end">End?</a></li>
+    <div class="case-facts">
+      <div><span>MY ROLE</span><strong>Game Design · Programming · 3D Art</strong></div>
+      <div><span>ENGINE</span><strong>Unity</strong></div>
+      <div><span>TOOLS</span><strong>Blender · Shader Graph · Unity AI / NavMesh</strong></div>
+      <div><span>PROJECT PERIOD</span><strong>2020–2022</strong></div>
+    </div>
 
- 		
- 		</ul>
- 	</div>
+    <section class="case-intro content-narrow">
+      <p class="section-kicker">THE PROJECT</p>
+      <h2>A project that grew from an internship prototype into a BFA showcase game.</h2>
+      <p>Pizza Time began as an internship project for Pyrebug Studios, paused when the internship ended, and later became my senior project at the University of Connecticut. The breakdown below follows that development history, from the original design document and first prototype through the senior-project rework, final critique, and BFA showcase.</p>
+    </section>
 
-<section id="Concept" class="show-reel">
-	 		<h2><a href="#stages">Conception</a></h2>
-		<hr>
-</section>
+    <nav class="case-toc" aria-label="Pizza Time development sections">
+      <a href="#concept"><span>01</span> Concept</a>
+      <a href="#prototype"><span>02</span> Prototype</a>
+      <a href="#senior-project"><span>03</span> Senior project</a>
+      <a href="#final-critique"><span>04</span> Final critique</a>
+      <a href="#showcase"><span>05</span> BFA showcase</a>
+    </nav>
 
-		<div class="dub" >
-	 	<div class="breakPg largeT ">
- 			<h1>Game Design Document</h1>
- 			<p>Pizza Time started as an intern project for Pyrebug studios and my first step to building it was forming my Game Design Document. I had just finished playing "The messenger" and thought the time travel mechanic they used was a fun puzzle to build a game around. And since my favorite genre of game is the 3d Platformer/collectathon, I knew I wanted to go down that avenue. The meme “Pizza Time” came into my head and fit in perfectly with the theme I wanted to go with, so I ran with it.  I wanted to have a distinct look and feel to the past and present while still making key features of the terrain the same so that the player feels like they are going back in time to visit a past version of the level. So I brain-dumped all the features and plot, examples are: making all the levels food-themed, making the main character a pizza man, make everything in the game have a cartoon/boarderlands style outline, and having upgrades such as a grappling hook, and spin attack. I would later continuously go back and make changes to the doc as I built the game. The GDD was finished on Apr 21, 2020 and production began.</p>
- 		</div>
+    <section class="case-standard-section" id="concept">
+      <div class="map-section-heading">
+        <div><p class="section-kicker">CONCEPT & DESIGN / 01</p><h2>Game Design Document<span class="teal-period">.</span></h2></div>
+        <p class="map-section-summary">The initial direction for the game's time-travel mechanic, player forms, food-themed worlds, and upgrades.</p>
+      </div>
+      <div class="pizza-section-copy"><p>Pizza Time started as an intern project for Pyrebug studios and my first step to building it was forming my Game Design Document. I had just finished playing &quot;The messenger&quot; and thought the time travel mechanic they used was a fun puzzle to build a game around. And since my favorite genre of game is the 3d Platformer/collectathon, I knew I wanted to go down that avenue. The meme “Pizza Time” came into my head and fit in perfectly with the theme I wanted to go with, so I ran with it.  I wanted to have a distinct look and feel to the past and present while still making key features of the terrain the same so that the player feels like they are going back in time to visit a past version of the level. So I brain-dumped all the features and plot, examples are: making all the levels food-themed, making the main character a pizza man, make everything in the game have a cartoon/boarderlands style outline, and having upgrades such as a grappling hook, and spin attack. I would later continuously go back and make changes to the doc as I built the game. The GDD was finished on Apr 21, 2020 and production began.</p></div>
+      <div class="pizza-media">
+        <figure class="media-figure media-figure-wide"><img src="images/gdd.png" alt="The Pizza Time game design document" loading="lazy"></figure>
+      </div>
+    </section>
 
- 				<div class="erow ">
-					<img class="shadow" src="images/gdd.png" alt="Image of the game design document I made">
-</div>
-</div>
+    <section class="case-standard-section" id="prototype">
+      <div class="map-section-heading">
+        <div><p class="section-kicker">PROTOTYPE & CORE MECHANICS / 02</p><h2>Start of Production<span class="teal-period">.</span></h2></div>
+        <p class="map-section-summary">Building the two player forms, testing the time-travel mechanic, and turning the first level into a playable prototype.</p>
+      </div>
+      <div class="pizza-section-copy"><p>I began working on the prototype and wanted to get the two types of 3d movement, the (present) 3d character, and the (past) ball of dough. I began making a combat room to run and test all the features I wanted to be implemented. Roni and golden pizza slices were added to be collected and used to help the player in the shop and unlock areas. I then got work on the time travel mechanic. I wanted it so the player would travel to the past and be in the same position in the world when they got there so I could do puzzles around that. The main suggestion/hurdle was having to come up with a way to save what items were collected vs not collected when switching between the past and future scenes. After days of theorizing and testing, I finally came up with the solution to my problem, saving all the collectibles under a game object, transferring that through scenes, and turning them off/on depending if they were in the past or present. I then started to model and animate the main character in Blender. I then wrote a shader script to give the game the cartoony outline I was looking for. Now that the base work was done, I was able to start working on the first themed level, broccoli forest. After drafting, and white boxing I made a working prototype of the broccoli forest. Some key features are: climbing up a tree and seeing the whole level, a working dialogue system that appears after doing the main timeline quest, and making a wave defense system where you fight enemies to protect a broccoli tree. Around this time I stopped production due to the internship finishing and resulting in being hired by Pyrebug studios on July 1st, 2020.</p></div>
+      <div class="pizza-media">
+                <figure class="media-figure media-video"><video  muted  loop playsinline  onmouseenter="this.play()" 
+  onmouseleave="this.pause();" preload="metadata" aria-label="Pizza Time prototype gameplay footage"><source src="video/EarlyPrototype.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Pizza Time prototype gameplay footage</figcaption></figure>
 
-<section id="Proto" class="show-reel">
-	 		<h2><a href="#stages">Prototype</a></h2>
-		<hr>
-</section>
+        <figure class="media-figure media-video"><video  muted  loop playsinline  onmouseenter="this.play()" 
+  onmouseleave="this.pause();" preload="metadata" aria-label="Pizza Time prototype gameplay footage"><source src="video/Prototype.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Pizza Time prototype gameplay footage</figcaption></figure>
+      </div>
+    </section>
 
-	 	<div class="paragraph largeT ">
- 			<h1>Start of Production</h1>
- 			<p>I began working on the prototype and wanted to get the two types of 3d movement, the (present) 3d character, and the (past) ball of dough. I began making a combat room to run and test all the features I wanted to be implemented. Roni and golden pizza slices were added to be collected and used to help the player in the shop and unlock areas. I then got work on the time travel mechanic. I wanted it so the player would travel to the past and be in the same position in the world when they got there so I could do puzzles around that. The main suggestion/hurdle was having to come up with a way to save what items were collected vs not collected when switching between the past and future scenes. After days of theorizing and testing, I finally came up with the solution to my problem, saving all the collectibles under a game object, transferring that through scenes, and turning them off/on depending if they were in the past or present. I then started to model and animate the main character in Blender. I then wrote a shader script to give the game the cartoony outline I was looking for. Now that the base work was done, I was able to start working on the first themed level, broccoli forest. After drafting, and white boxing I made a working prototype of the broccoli forest. Some key features are: climbing up a tree and seeing the whole level, a working dialogue system that appears after doing the main timeline quest, and making a wave defense system where you fight enemies to protect a broccoli tree. Around this time I stopped production due to the internship finishing and resulting in being hired by Pyrebug studios on July 1st, 2020.</p>
- 		</div>
+    <section class="case-standard-section" id="senior-project">
+      <div class="map-section-heading">
+        <div><p class="section-kicker">SENIOR PROJECT REWORK / 03</p><h2>Starting Back Up<span class="teal-period">.</span></h2></div>
+        <p class="map-section-summary">Returning to the project with a year of additional development experience and rebuilding the first level around the Dessert Desert theme.</p>
+      </div>
+      <div class="pizza-section-copy"><p>I needed to think of a game to make for my senior project and decided to pick pizza time back up. I showed off the current state to my fellow classmates who were impressed with what I had done so far and had some feedback for some implementations I could make. My first step was to use that feedback and polish it. It was over a year since I last touched the game and I had grown much as a developer so my main goal was to clean up the code and work on the game with a new set of lenses. My goal was to create 2 levels so I started by coming up with a theme for the first stage. I know a lot of people (me included) confuse the spelling of dessert vs desert, so I decided to lean on that joke and make a level based on that mixup. And called it Dessert Desert. I began by throwing a terrain over the prototype level I had created sculpting dunes and canyons based on the original level flow the prototype had. My thought process being brown sugar and sand look similar, so the &quot;sand&quot; will be brown sugar, a key ingredient in multiple deserts. So I modeled some chocolate and some smores to platform off of. The upgrade shop was originally just a cube you walked into so I also modeled a proper one loosely based on a pizza shop to go with the theme of the game. I wanted the past and present to be similar terrain but polar opposites so I went with ice cream and the idea was the ice cream melted and left behind the brown sugar dessert. I made the chocolate platforms into ice cream sandwiches because of their similarity in size and how they fitted the theme. We had our midterm critique on October 22, 2021, where I received helpful feedback from my peers and professors.</p></div>
+      <div class="pizza-media">
+        <figure class="media-figure media-video"><video muted  loop playsinline  onmouseenter="this.play()" 
+  onmouseleave="this.pause();" preload="metadata" aria-label="Pizza Time upgrade shop during the senior-project rework"><source src="video/MidtermShop.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Pizza Time upgrade shop during the senior-project rework</figcaption></figure>
+        <figure class="media-figure"><img src="images/PTSpin.png" alt="Pizza Time spin attack gameplay image" loading="lazy"></figure>
+        <figure class="media-figure media-video"><video  muted  loop playsinline  onmouseenter="this.play()" 
+  onmouseleave="this.pause();" preload="metadata" aria-label="Pizza Time ball-form gameplay footage"><source src="video/MidtermBall.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Pizza Time ball-form gameplay footage</figcaption></figure>
+        <figure class="media-figure media-video"><video  muted  loop playsinline  onmouseenter="this.play()" 
+  onmouseleave="this.pause();" preload="metadata" aria-label="Pizza Time movement gameplay footage"><source src="video/MidtermMovement.mp4" type="video/mp4">Your browser does not support the video tag.</video><figcaption>Pizza Time movement gameplay footage</figcaption></figure>
+      </div>
+    </section>
 
-<div id="PTpictures">
+    <section class="case-standard-section" id="final-critique">
+      <div class="map-section-heading">
+        <div><p class="section-kicker">VISUAL & GAMEPLAY POLISH / 04</p><h2>Fall Semester Final<span class="teal-period">.</span></h2></div>
+        <p class="map-section-summary">Addressing critique feedback through a rendering-pipeline change, updated textures and UI, improved enemy AI, and a more connected time-travel quest.</p>
+      </div>
+      <div class="pizza-section-copy"><p>A few of the big points the professors wanted me to change were the terrain looking like a wet napkin, the UI not matching the theme, the texturing looking off, and the background being barren. So I got to work. I changed the collection UI to appear when you collect items, and improved the upgrade shop, making it more inviting as well as making the UI look like a menu from a pizza shop. In order to upgrade the visuals I wanted to switch to Unity&#x27;s Universal Render Pipeline due to that having a higher ceiling. This forced me to redo the textures because my outline shader not working anymore. I spent a lot of time creating ab improved one, and the time spent was definitely worth it. Using Unity&#x27;s shader graph, I was also able to make an actual dune-looking texture with crystals of white sugar to add some extra flare. Switching to the Universal Render Pipeline helped make the ice cream scene pop like ice cream and not a white, diffused mashed potato look. I also gave the enemies a proper AI that I had created in a previous class using Unity&#x27;s AI and navmesh systems. The last thing before the final critique was implementing the dialogue system to make a quest for the ball player to help a snowman find his hat. This snowballs into him building a bridge in the future which the player will now be able to cross a huge gap (which I planned all the way back in the prototype stage and now had a reason for its use). It led to it being more obvious that the player was actually going back in time and that these deeds helped the present. We received our final critique on December 10th, 2021.</p></div>
+      <div class="pizza-media">
+        <figure class="media-figure"><img src="images/PTUnity.png" alt="Pizza Time environment after the Unity render-pipeline update" loading="lazy"></figure>
+        <figure class="media-figure"><img src="images/PTOldBallSwing.png" alt="Pizza Time ball-form swinging gameplay image" loading="lazy"></figure>
+        <figure class="media-figure"><img src="images/Laputka_Eric_PT1.png" alt="Pizza Time environment and level design view" loading="lazy"></figure>
+        <figure class="media-figure"><img src="images/Laputka_Eric_PT3.png" alt="Additional view of the Pizza Time environment" loading="lazy"></figure>
+      </div>
+    </section>
 
-	<div class="row">
-	<img class="image shadow" src="images/PizzaTimeCollage.png" alt="render of a bedroom that I textured">
-	</div>
+    <section class="case-standard-section" id="showcase">
+      <div class="map-section-heading">
+        <div><p class="section-kicker">PLAYTESTING & RELEASE / 05</p><h2>BFA Showcase<span class="teal-period">.</span></h2></div>
+        <p class="map-section-summary">The final push on Broccoli Forest, performance optimization for the showcase station, and feedback from players trying the game.</p>
+      </div>
+      <div class="pizza-section-copy"><p>After the final critique, I started working on the broccoli forest. This time I took the time to model actual broccoli trees and retextured the old forest due to the render pipeline change. I also improved the scene by adding roots and windy paths to roll around on. I wanted the gameplay focus to be different so I finally implemented my grapple hook and let the ball grapple to the top of trees. At this point, I began to better realize the &quot;fun&quot; aspects of the game so the momentum, platforming, and exploration is what I believe make this level better than the dessert desert. My game was to be played at a demo station on the University of Connecticut campus so I tested the current version of the game to see how it played. Because it played so much slower on their hardware, my goal for the next week was to optimize the code, polycount, and bake the lighting so it would play better and make for a better experience. On April 2, 2022, the day of the showcase, there were many people surrounding my game and it was cool to finally see all the hard work pay off. I looked at it as a larger playtest and wrote down some complaints as well as some parts I overlooked. Some things I wrote down were: players getting lost, controls feeling good to me but slippery to others, the ball texture didn&#x27;t move with the ball, and the camera was too fast and glitchy. All that aside, my game had won an award during the event and I looked back on all my hard work, feeling like I finally proved myself as the gifted game designer I knew I was. I have since worked on these problems and released the game to itch.io. The game is currently on the shelf with hopes to pick it back up sometime soon. February 2, 2023.</p></div>
+      <div class="pizza-media">
+        <figure class="media-figure media-figure-wide"><img src="images/PizzaTimeCollage.png" alt="Updated Pizza Time game collage" loading="lazy"></figure>
+        <figure class="media-figure media-figure-wide"><img src="images/NewPTCollage.png" alt="Updated Pizza Time game collage" loading="lazy"></figure>
+      </div>
+      <div class="pizza-note">The original development log ends with the game released on itch.io and the project set aside with the possibility of returning to it.</div>
+    </section>
 
-	<div class="container">
-		<div class="brow">
-					<video controls data-play="hover" muted="muted">
- 				 <source src="video/EarlyPrototype.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
+    <div class="case-next-project">
+      <a href="work.html">← Back to my work</a>
+      <a href="index.html#selected-work">Back to selected projects ↑</a>
+    </div>
+  </main>
 
-					<video controls data-play="hover" muted="muted">
- 				 <source src="video/Prototype.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
-</div>
-	</div>
-</div>
-
-
-
-<section id="SenP" class="show-reel">
-	 		<h2><a href="#stages">Senior Project</a></h2>
-		<hr>
-</section>
-
-	 	<div class="paragraph largeT ">
- 			<h1>Starting Back Up</h1>
- 			<p>I needed to think of a game to make for my senior project and decided to pick pizza time back up. I showed off the current state to my fellow classmates who were impressed with what I had done so far and had some feedback for some implementations I could make. My first step was to use that feedback and polish it. It was over a year since I last touched the game and I had grown much as a developer so my main goal was to clean up the code and work on the game with a new set of lenses. My goal was to create 2 levels so I started by coming up with a theme for the first stage. I know a lot of people (me included) confuse the spelling of dessert vs desert, so I decided to lean on that joke and make a level based on that mixup. And called it Dessert Desert. I began by throwing a terrain over the prototype level I had created sculpting dunes and canyons based on the original level flow the prototype had. My thought process being brown sugar and sand look similar, so the "sand" will be brown sugar, a key ingredient in multiple deserts. So I modeled some chocolate and some smores to platform off of. The upgrade shop was originally just a cube you walked into so I also modeled a proper one loosely based on a pizza shop to go with the theme of the game. I wanted the past and present to be similar terrain but polar opposites so I went with ice cream and the idea was the ice cream melted and left behind the brown sugar dessert. I made the chocolate platforms into ice cream sandwiches because of their similarity in size and how they fitted the theme. We had our midterm critique on October 22, 2021, where I received helpful feedback from my peers and professors.</p>
- 		</div>
-
-<div id="pictures" class="container">
-
-	<div class="brow">
-					<video controls data-play="hover" muted="muted">
- 				 <source src="video/MidtermShop.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
-
-					<img src="images/PTSpin.png" alt="render of a bedroom that I textured">
-
-
-	</div>
-
-	<div class="brow">
-					<video controls data-play="hover" muted="muted">
- 				 <source src="video/MidtermBall.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
-					<video controls data-play="hover" muted="muted">
- 				 <source src="video/MidtermMovement.mp4" type="video/mp4">
-				Your browser does not support the video tag.
-				</video>
-	</div>
-</div>
-
-
-<section id="Mid" class="show-reel">
-	 		<h2><a href="#stages">Midterm</a></h2>
-		<hr>
-</section>
-
-	 	<div class="paragraph largeT ">
- 			<h1>Fall Semester Final</h1>
- 			<p>A few of the big points the professors wanted me to change were the terrain looking like a wet napkin, the UI not matching the theme, the texturing looking off, and the background being barren. So I got to work. I changed the collection UI to appear when you collect items, and improved the upgrade shop, making it more inviting as well as making the UI look like a menu from a pizza shop. In order to upgrade the visuals I wanted to switch to Unity's Universal Render Pipeline due to that having a higher ceiling. This forced me to redo the textures because my outline shader not working anymore. I spent a lot of time creating ab improved one, and the time spent was definitely worth it. Using Unity's shader graph, I was also able to make an actual dune-looking texture with crystals of white sugar to add some extra flare. Switching to the Universal Render Pipeline helped make the ice cream scene pop like ice cream and not a white, diffused mashed potato look. I also gave the enemies a proper AI that I had created in a previous class using Unity's AI and navmesh systems. The last thing before the final critique was implementing the dialogue system to make a quest for the ball player to help a snowman find his hat. This snowballs into him building a bridge in the future which the player will now be able to cross a huge gap (which I planned all the way back in the prototype stage and now had a reason for its use). It led to it being more obvious that the player was actually going back in time and that these deeds helped the present. We received our final critique on December 10th, 2021.</p>
- 		</div>
-
-<div class="container">
-
-	<div class="brow">
-	<img src="images/PTUnity.png" alt="render of a bedroom that I textured">
-
-		<img src="images/PTOldBallSwing.png" alt="render of a bedroom that I textured">
-
-	</div>
-
-	<div class="brow">
-	<img src="images/Laputka_Eric_PT1.png" alt="render of a pool that I textured">
-	<img src="images/Laputka_Eric_PT3.png" alt="render of another angle of same pool that I textured">
-	</div>
-</div>
-
-
-<section id="end" class="show-reel">
-	 		<h2><a href="#stages">End?</a></h2>
-		<hr>
-</section>
-
-
-	 	<div class="paragraph largeT ">
- 			<h1>BFA Showcase</h1>
- 			<p>After the final critique, I started working on the broccoli forest. This time I took the time to model actual broccoli trees and retextured the old forest due to the render pipeline change. I also improved the scene by adding roots and windy paths to roll around on. I wanted the gameplay focus to be different so I finally implemented my grapple hook and let the ball grapple to the top of trees. At this point, I began to better realize the "fun" aspects of the game so the momentum, platforming, and exploration is what I believe make this level better than the dessert desert. My game was to be played at a demo station on the University of Connecticut campus so I tested the current version of the game to see how it played. Because it played so much slower on their hardware, my goal for the next week was to optimize the code, polycount, and bake the lighting so it would play better and make for a better experience. On April 2, 2022, the day of the showcase, there were many people surrounding my game and it was cool to finally see all the hard work pay off. I looked at it as a larger playtest and wrote down some complaints as well as some parts I overlooked. Some things I wrote down were: players getting lost, controls feeling good to me but slippery to others, the ball texture didn't move with the ball, and the camera was too fast and glitchy. All that aside, my game had won an award during the event and I looked back on all my hard work, feeling like I finally proved myself as the gifted game designer I knew I was. I have since worked on these problems and released the game to itch.io. The game is currently on the shelf with hopes to pick it back up sometime soon. February 2, 2023.</p>
- 		</div>
-
-	<div class="row">
-	<img width ="95%" class="shadow" src="images/PizzaTimeCollage.png" alt="render of a bedroom that I textured">
-
-		<img width ="95%" class="shadow" src="images/NewPTCollage.png" alt="render of a bedroom that I textured">
-
-	</div>
-
-
- 		<footer><a href= "#stages">Eric Laputka</a></footer>
-
-
-<script type="text/javascript">
-document.addEventListener('mouseover', hoverVideo, false);
-var vid= document.getElementsByTagName("video");
-[].forEach.call(vid, function(item){
-	item.addEventListener('mouseover', hoverVideo, false);
-	item.addEventListener('mouseout', hideVideo, false);
-});
-function hoverVideo(e)
-{
-	this.play();
-}
-function hideVideo(e)
-{
-	this.pause();
-}
-</script>
-
-
+  <footer id="contact" class="site-footer">
+    <div class="page-width footer-content">
+      <div><p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p><h2>Let's make a game.</h2></div>
+      <div class="footer-contact-links">
+        <a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a>
+        <a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="footer-bottom"><span>Eric Laputka · Technical Game Designer</span><a href="#head">Back to top ↑</a></div>
+    </div>
+  </footer>
 </body>
 </html>

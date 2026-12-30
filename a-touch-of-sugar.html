@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Eric Laputka's character creator, character rigging, and technical design work on A Touch of Sugar.">
+	<title>A Touch of Sugar — Eric Laputka</title>
+	<link rel="stylesheet" href="css/eric_laputka_portfolio.css"><link rel="stylesheet" href="css/portfolio-enhancements.css">
+	<link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="case-page">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div id="top" class="site-header"><header class="site-brand"><a href="index.html">Eric Laputka</a><span>Technical Game Designer</span></header><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a href="work.html">My Work</a></li><li><a href="eric_laputka_portfolio_resume.html">Resume</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
+	<main id="main" class="case-study page-width">
+		<div class="case-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="work.html">My Work</a><span>/</span><span>A Touch of Sugar</span></div>
+
+		<header class="case-hero">
+			<div class="case-hero-copy">
+				<p class="eyebrow">COZY AUTUMN GAME JAM · TEAM PROJECT</p>
+				<h1>A Touch of Sugar:<br><em>Critter Creator</em></h1>
+				<p class="case-hero-lede">A cozy character-creation project about building little food-inspired creatures. I helped connect art, design, and development, focusing on the character creator, modular rigging, and bringing saved creatures into the game world.</p>
+				<div class="case-tag-row"><span>Technical Game Design</span><span>Character Creation</span><span>Blender / Godot</span><span>Rigging</span></div>
+			</div>
+			<div class="case-hero-art media-placeholder media-placeholder-hero">
+				<img src="images/sugar.png" alt="A touch of sugar logo">
+			</div>
+		</header>
+
+		<div class="case-facts">
+			<div><span>MY ROLE</span><strong>Technical Game Designer / Developer</strong></div>
+			<div><span>ENGINE</span><strong>Godot</strong></div>
+			<div><span>TOOLS</span><strong>Blender · Godot</strong></div>
+			<div><span>FOCUS</span><strong>Character Creator · Rigging · Runtime Integration</strong></div>
+		</div>
+
+		<section class="case-intro content-narrow">
+			<p class="section-kicker">THE PROJECT</p>
+			<h2>Turning a collection of character parts into little creatures with personality.</h2>
+			<p>A Touch of Sugar was a team project for a cozy autumn game jam. It was a chance to work with a new group of developers and learn a new engine while building a playful experience around creating food-inspired characters. I had not built a character creator before, so the project pushed me to think about both the player's customization experience and the technical structure needed to support it.</p>
+			<p>I naturally took on a bridge role between art, design, and development. My Blender experience helped me prepare the character rigs and organize the modular props, while my programming work connected those assets to the in-game creator and the creatures that appeared in the scene.</p>
+		</section>
+
+		<nav class="case-toc" aria-label="A Touch of Sugar case study sections">
+			<a href="#creator"><span>01</span> Character creator</a>
+			<a href="#rigging"><span>02</span> Rigging & integration</a>
+			<a href="#runtime"><span>03</span> Bringing creatures to life</a>
+		</nav>
+
+		<section class="case-standard-section" id="creator">
+		<div class="map-section-heading">
+					<div><p class="section-kicker">01 / CHARACTER CREATION</p><h2>A modular creator built around the character<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">The goal was to make customization feel immediate: choose a feature, cycle through the available options, and see the creature take shape.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Organizing the options</h3><p>The characters were made from separate props attached to specific bones in the rig. I set up the hierarchy so those pieces followed the correct parts of the character and could be treated as organized customization options rather than unrelated objects.</p></div>
+				<div><h3>Connecting the creator</h3><p>In Godot, I connected the character builder to the available props on the rig. The creator could cycle through the options for a given attachment when the player pressed a button. When the player confirmed the design, the selected parts were collected into a creature configuration and saved for use in the game.</p></div>
+			</div>
+			<div class="case-gallery">
+				<figure class="media-figure media-figure-wide"><div class="media-placeholder"><span class="placeholder-icon"><img src="images/tos-complete.png" alt="A touch of sugar final version of character menu"></div><figcaption><b>01 / Final product</b> I am really happy how the team came together to create such a beautiful, yet cute experience.</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="case-standard-section" id="rigging">
+			<div class="map-section-heading">
+			<div><p class="section-kicker">02 / RIGGING & INTEGRATION</p><h2>One armature, organized attachments<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">My Blender background became especially useful here: the creator depended on a rig structure that both the art assets and the gameplay code could understand.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Building the rig hierarchy</h3><p>I rigged the characters around a single armature per creature and attached the customizable props to the appropriate bones. Keeping the attachments in a clear hierarchy meant each piece followed the intended body part and gave the creator a predictable structure to work with.</p></div>
+				<div><h3>Making the rig usable in-game</h3><p>The rig was more than a way to pose the character. Its bone and attachment structure became the link between the 3D setup and the customization code. I used that organization to make the available props accessible to the character builder, so the same system could select and swap parts without treating every option as a separate one-off feature.</p></div>
+			</div>
+			<div class="case-callout"><span>THE CREATION LOOP</span><p><strong>Choose, preview, confirm, and save.</strong> I focused on making the character creator work as a complete loop: expose the available parts, update the character as options change, then preserve the selected combination when the player confirms their creature.</p></div>
+			<div class="case-gallery">
+				<figure class="media-figure media-figure-wide"><div class="media-placeholder"><span class="placeholder-icon"><img src="images/tos-menu-complete.png" alt="A touch of sugar final version of character menu"></div><figcaption><b>02 / The creator</b> This is the finalized version of the creator</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder"><span class="placeholder-icon"><img src="video/tos-wip.gif" alt="Early screenshot of tos"></div><figcaption><b>03 / Cycling through parts</b> This is an early version of the project, when I was first getting the builder working, on the left is the heiarchy we used</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder"><span class="placeholder-icon"><img src="images/tos-blender.png" alt="Early screenshot of blender hierarchy"></div><figcaption><b>04 / A completed build</b> I was able to rig, and create a heiarchy that was easy for our artists to work in so their cosmetics could easily be imported to godot</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="case-standard-section" id="runtime">
+			<div class="map-section-heading">
+				<div><p class="section-kicker">03 / RUNTIME & WORLD INTEGRATION</p><h2>From saved creation to a creature in the world<span class="teal-period">.</span></h2></div>
+				<p class="map-section-summary">The creator was only one part of the experience. The creatures also needed to be saved, spawned into the scene, and move around the trays.</p>
+			</div>
+			<div class="case-text-columns">
+				<div><h3>Saving and spawning</h3><p>After a creature was confirmed, we handled the saving and spawning flow so created characters could be brought into the game world. This connected the player's choices in the creator to the creatures they would see in the scene.</p></div>
+				<div><h3>Learning Godot navigation</h3><p>I also worked with Godot's navigation mesh system to get the creatures moving around on the trays. This was a new area for me, and it added another layer to the character pipeline: the creatures were not just customizable models, but game entities that needed to navigate their environment.</p></div>
+			</div>
+			<div class="case-gallery">
+				<figure class="media-figure"><div class="media-placeholder"><span class="placeholder-icon"><img src="video/tos-rotate.gif" alt="A fun rotating gif of one of the ovenlings"></div><figcaption><b>03 / Cycling through parts</b> This is an early version of the project, when I was first getting the builder working, on the left is the heiarchy we used</figcaption></figure>
+				<figure class="media-figure"><div class="media-placeholder"><span class="placeholder-icon"><img src="images/tos-fun.png" alt="A fun image from our social media page"></div><figcaption><b>04 / A completed build</b> I was able to rig, and create a heiarchy that was easy for our artists to work in so their cosmetics could easily be imported to godot</figcaption></figure>
+			</div>
+			<div class="case-callout"><span>TECHNICAL GAME DESIGN / TEAMWORK</span><p><strong>The work sat between the art assets and the player-facing system.</strong> I helped make sure the character parts were structured in a way the creator could use, then connected that setup to saving, spawning, and movement in Godot. Working across those areas gave me a practical role translating between what the team wanted the characters to look like, how players would customize them, and what the implementation needed to support.</p></div>
+		</section>
+
+		<section class="case-reflection content-narrow">
+			<p class="section-kicker">WHAT I TOOK AWAY</p>
+			<h2>A character creator is both an art pipeline and a gameplay system.</h2>
+			<p>A Touch of Sugar was a valuable introduction to working with a new team, learning Godot, and building a character creator for the first time. It let me combine 3D and rigging experience with gameplay programming and technical design. The biggest takeaway was how much the quality of a player-facing tool depends on the structure underneath it: a clean rig hierarchy made the customization system easier to build, and connecting the creator to saving, spawning, and navigation made those choices matter in the game world.</p>
+		</section>
+
+		<div class="case-next-project"><a href="work.html">← Back to all projects</a><a href="lightbear.html">Next: LightBear Software →</a></div>
+	</main>
+	<footer id="contact" class="site-footer"><div class="page-width footer-content"><div><p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p><h2>Let's make a game.</h2></div><div class="footer-contact-links"><a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a><a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="footer-bottom"><span>Eric Laputka · Technical Game Designer</span><a href="#top">Back to top ↑</a></div></div></footer>
+</body></html>

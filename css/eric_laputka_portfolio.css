@@ -51,7 +51,7 @@ small{
 
 nav a:hover{
 	color: #0077b6;
-}*/
+}*/3
 
 nav{
 	font-family: clarendon-urw, serif;
@@ -860,5 +860,23 @@ justify-content: center;
 
 		
 	}
+
+	    /* LightBear logo: preserve the full image instead of cropping it */
+.featured-image.image-slot-lightbear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.featured-image.image-slot-lightbear img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    box-sizing: border-box;
+}
 
 }

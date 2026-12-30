@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A selection of Eric Laputka's game design, technical design, gameplay programming, level design, and 3D work.">
+	<title>My Work — Eric Laputka</title>
+	<link rel="stylesheet" href="css/eric_laputka_portfolio.css"><link rel="stylesheet" href="css/portfolio-enhancements.css">
+	<link rel="stylesheet" href="https://use.typekit.net/bdy4vlj.css"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        .portfolio-switcher {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: #173b35;
+        }
+        .portfolio-switcher-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity .22s ease;
+        }
+        .portfolio-switcher-fallback {
+            display: none;
+            position: absolute;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            padding: 18px;
+            background: linear-gradient(145deg, #173b35, #315f54);
+            color: #fff;
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .portfolio-switcher.is-missing .portfolio-switcher-image {
+            display: none;
+        }
+        .portfolio-switcher.is-missing .portfolio-switcher-fallback {
+            display: flex;
+        }
+        .portfolio-switcher-button {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            padding: 0;
+            background: rgba(0, 0, 0, .45);
+            color: #fff;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity .2s ease, background .2s ease;
+        }
+        .portfolio-switcher:hover .portfolio-switcher-button,
+        .portfolio-switcher-button:focus-visible {
+            opacity: 1;
+        }
+        .portfolio-switcher-prompt {
+            display: inline-block;
+            padding: 9px 13px;
+            border: 1px solid rgba(255,255,255,.65);
+            background: rgba(0,0,0,.55);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+        .portfolio-switcher-label {
+            position: absolute;
+            z-index: 3;
+            left: 10px;
+            bottom: 10px;
+            padding: 5px 8px;
+            background: rgba(0,66,56,.92);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+        .portfolio-switcher-button:focus-visible {
+            outline: 3px solid #a7d1c9;
+            outline-offset: -4px;
+        }
+        .archive-inline-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--portfolio-teal, #00947c);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .archive-inline-link:hover { text-decoration: underline; }
+        @media (hover: none) {
+            .portfolio-switcher-button {
+                inset: auto 0 0;
+                height: auto;
+                padding: 8px;
+                background: rgba(0,0,0,.58);
+                opacity: 1;
+                text-align: center;
+            }
+            .portfolio-switcher-prompt {
+                padding: 0;
+                border: 0;
+                background: transparent;
+                font-size: 10px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .portfolio-switcher-image,
+            .portfolio-switcher-button { transition: none; }
+        }
+    </style>
+
+</head>
+<body class="work-page">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div id="top" class="site-header"><header class="site-brand"><a href="index.html">Eric Laputka</a><span>Technical Game Designer</span></header><nav aria-label="Main navigation"><ul><li><a href="index.html">Home</a></li><li><a class="current-page" href="work.html" aria-current="page">My Work</a></li><li><a href="#about-work">About</a></li><li><a href="eric_laputka_portfolio_resume.html">Resume</a></li><li><a href="#contact">Contact</a></li></ul></nav></div>
+	<main id="main" class="page-width work-archive">
+		<header class="archive-hero"><p class="eyebrow">THE PROJECTS, PROTOTYPES, AND SIDE QUESTS</p><h1>My work<span class="teal-period">.</span></h1><p>Some of these are professional projects, some started as class assignments or game jams, and a few got a little bigger than expected. Here's what I worked on and what I brought to each one.</p></header>
+		<div class="archive-filter-note"><span>01 — PROFESSIONAL / TEAM PROJECTS</span><span>02 — SELECTED GAME PROJECTS</span></div>
+		<section class="archive-grid" aria-label="Professional and team projects">
+			<article class="archive-card archive-card-wide"><a class="archive-thumb archive-thumb-choke" href="chokepoint.html"><img src="images/chokepointlogo.png" alt="Chokepoint logo"></a><div class="archive-card-copy"><p class="project-overline">PLAYNET INC. · UNREAL ENGINE 5</p><h2><a href="chokepoint.html">World War II Online: ChokePoint</a></h2><p>Multiplayer map design, networked interactions, traversal, environment work, and iteration based on community playtests.</p><a class="card-arrow-link" href="chokepoint.html">View case study <span>↗</span></a></div></article>
+			<article class="archive-card"><a class="archive-thumb archive-thumb-lightbear" href="lightbear.html"><img src="images/preKU.png" alt="4 of the preku games I worked on"></a><div class="archive-card-copy"><p class="project-overline">LIGHTBEAR SOFTWARE · SWIFT / IOS</p><h2><a href="lightbear.html">Educational Game Systems</a></h2><p>Three published apps with tile-based gameplay, touch interactions, adaptive layouts, and phoneme matching.</p><a class="card-arrow-link" href="lightbear.html">View case study <span>↗</span></a></div></article>
+			<article class="archive-card"><a class="archive-thumb archive-thumb-sugar" href="a-touch-of-sugar.html"><img src="images/tos-logo.png" alt="A touch of sugar logo"></a><div class="archive-card-copy"><p class="project-overline">SUPKAL GAMES · GODOT</p><h2><a href="a-touch-of-sugar.html">A Touch of Sugar</a></h2><p>Character creator implementation and 3D character rigging for customizable Ovenlings.</p><a class="card-arrow-link" href="a-touch-of-sugar.html">View case study <span>↗</span></a></div></article>
+		</section>
+
+
+        <section class="archive-secondary archive-selected-projects" aria-labelledby="selected-games-title">
+            <div class="archive-secondary-heading">
+                <p class="section-kicker">SELECTED GAMES & GAME JAMS</p>
+                <h2 id="selected-games-title">More worlds, mechanics, and experiments<span class="teal-period">.</span></h2>
+                <p>A few more projects that show the range of genres, engines, and team environments I've worked in.</p>
+            </div>
+            <div class="archive-grid" aria-label="Selected game projects">
+                <article class="archive-card">
+                    <a class="archive-thumb archive-thumb-ufko" href="https://chifle.itch.io/uf-ko" target="_blank" rel="noopener noreferrer">
+                    	<img src="images/ufko-fight.png" alt="UF-KO game jam screenshot">
+                    </a>
+                    <div class="archive-card-copy">
+                        <p class="project-overline">NES GAME JAM · UNITY</p>
+                        <h2><a href="https://chifle.itch.io/uf-ko" target="_blank" rel="noopener noreferrer">UF-KO</a></h2>
+                        <p>A Punch-Out-inspired space boxing game. I contributed programming, development, and game design as part of a multidisciplinary team.</p>
+                        <a class="card-arrow-link" href="https://chifle.itch.io/uf-ko" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a>
+                    </div>
+                </article>
+                <article class="archive-card">
+                    <a class="archive-thumb archive-thumb-siren" href="https://chifle.itch.io/siren-isle" target="_blank" rel="noopener noreferrer">
+                    	<img src="images/siren.png" alt="UF-KO game jam screenshot">
+                    </a>
+                    <div class="archive-card-copy">
+                        <p class="project-overline">2024 HORROR GAME JAM · RPG MAKER</p>
+                        <h2><a href="https://chifle.itch.io/siren-isle" target="_blank" rel="noopener noreferrer">Siren Isle</a></h2>
+                        <p>A team-built horror adventure where I handled programming, level design, and puzzle design. The project placed in the jam's top 10.</p>
+                        <a class="card-arrow-link" href="https://chifle.itch.io/siren-isle" target="_blank" rel="noopener noreferrer">Play on itch.io <span>↗</span></a>
+                    </div>
+                </article>
+                <article class="archive-card">
+                    <a class="archive-thumb archive-thumb-christmas" href="https://www.roblox.com/share?code=a2c0803f9a8d204a828eef9c392b1918&amp;stamp=1735588733541&amp;type=ExperienceDetails" target="_blank" rel="noopener noreferrer">
+                    	<img src="images/christmas-square.png" alt="Christmas tycoon base image">
+                    </a>
+                    <div class="archive-card-copy">
+                        <p class="project-overline">ROBLOX · WORLD / TYCOON DESIGN</p>
+                        <h2><a href="https://www.roblox.com/share?code=a2c0803f9a8d204a828eef9c392b1918&amp;stamp=1735588733541&amp;type=ExperienceDetails" target="_blank" rel="noopener noreferrer">Super Christmas Tycoon</a></h2>
+                        <p>A festive tycoon experience with holiday-themed droppers, including a playful “12 Droppers of Christmas” set.</p>
+                        <a class="card-arrow-link" href="https://www.roblox.com/share?code=a2c0803f9a8d204a828eef9c392b1918&amp;stamp=1735588733541&amp;type=ExperienceDetails" target="_blank" rel="noopener noreferrer">View on Roblox <span>↗</span></a>
+                    </div>
+                </article>
+                <article class="archive-card">
+                    <a class="archive-thumb archive-thumb-pizza" href="eric_laputka_pizzatime_breakdown.html">
+                    	<img src="images/PTLogo.jpg" alt="Pizza Time Logo">
+                    </a>
+                    <div class="archive-card-copy">
+                        <p class="project-overline">UCONN BFA SENIOR PROJECT · UNITY</p>
+                        <h2><a href="eric_laputka_pizzatime_breakdown.html">Pizza Time</a></h2>
+                        <p>An award-winning 3D platformer inspired by the collectathons of the Nintendo 64 era and developed as my BFA senior project.</p>
+                        <a class="card-arrow-link" href="eric_laputka_pizzatime_breakdown.html">Read the development breakdown <span>↗</span></a>
+                        <a class="archive-inline-link" href="https://ericlaputka.itch.io/pizza-time" target="_blank" rel="noopener noreferrer">Play / view on itch.io ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+		<section class="archive-secondary" id="ecopeace"><div class="archive-secondary-heading"><p class="section-kicker">PROJECT EXPERIENCE</p><h2>More projects<span class="teal-period">.</span></h2></div>
+			<article class="archive-row"><div class="archive-row-art"><img src="images/breakgj.png" alt="Match Breakers Screenshot"></div><div><h3>Match Breaker</h3><p class="archive-meta">Lead Programmer Designer / Lead Game Designer · Unity · GMTK Game Jam 2023</p><p>Ranked 722nd out of 6,842 entries, Match Breakers puts a mischievous spin on the rhythm game genre. You play as Anti-Cupid, a bartender determined to sabotage a patron's upcoming dates. Using arrow-key inputs, match the prompts in sequence to weaken the potency of each love potion and make sure the date goes terribly.
+
+There are two types of arrow prompts, and your performance determines the outcome. Successfully sabotage a date, and the couple splits up, a new character takes their place, and the challenge continues. Miss the mark, however, and the two find love—ending your run. Ruin all three dates in a row to win!
+
+The project is now being revisited for a dedicated month of polish and development, with the goal of seeing how much further we can take the game.</p><a href="https://chifle.itch.io/match-breaker" target="_blank" rel="noopener noreferrer">Play Match Breaker ↗</a></div></article>
+			<article class="archive-row"><div class="archive-row-art"><video class="numb1" controls="" data-play="hover" muted="muted">
+ 				 <source src="video/wow.mp4" type="video/mp4">
+				Your browser does not support the video tag.
+				</video></div><div><h3>Wisdom of Water Interactive Map</h3><p class="archive-meta">Lead Technical Designer / Environment Artist · Unity · January–May 2022</p><p>Led development of a real-time 3D simulation recreating the Jordan River across three interactive locations. Implemented player movement, scene transitions, and time-lapse environmental mechanics; built terrain using real-world heightmap data and Unity Terrain tools; and coordinated the Unity work with a six-person multidisciplinary team.</p></div></article>
+			<article class="archive-row" id="gatekeeper"><div class="archive-row-art archive-row-art-vr"><img src="images/gk.png" alt="Gatekeeper Screenshot"></div><div><h3>Gatekeeper VR</h3><p class="archive-meta">Technical Designer / Unity VR Developer · January–May 2022</p><p>Prototyped VR environments combining 3D video and real-time Unity interactions. Created assets in 3ds Max and Substance Painter, and implemented movement, camera behavior, and scripted events using C#, Timeline, and Cinemachine.</p><a href="https://vimeo.com/729093984" target="_blank" rel="noopener noreferrer">View project video ↗</a></div></article>
+			<article class="archive-row"><div class="archive-row-art archive-row-art-pyrebug"><img src="images/PyrebugLogo.png" alt="Pyrebug Studios logo"></div><div><h3>Pyrebug Studios Projects</h3><p class="archive-meta">Game Designer / Technical Designer · Unity / C# · March 2020–January 2024</p><p>Designed and implemented gameplay across three projects, including a VR tower-defense level, a rhythm-based cooking mechanic, and a card-driven tower-defense prototype with player choices affecting enemy waves and turret options. Also contributed to Scrapshoot, a released RTS/tower-defense title.</p><a href="https://pyrebug.com/" target="_blank" rel="noopener noreferrer">View Pyrebug's website ↗</a></div></article>
+		</section>
+
+		<section class="archive-secondary" id="about-work"><div class="archive-secondary-heading"><p class="section-kicker">PERSONAL PROJECTS & GAME JAMS</p><h2>Experiments and side quests<span class="teal-period">.</span></h2><p>Smaller projects are still useful snapshots of how I approach a problem, learn a tool, or try out a mechanic. These don't all need full case studies, but they're part of the journey.</p></div>
+			<div class="mini-project-grid">
+				<article><div class="mini-art"><img src="images/BOG.png" alt="Blaze of glory game jam screenshot"></div><h3>Blaze of Glory</h3><p>Fun Simulation game my friend and I made during a 48hr game jam · Unity</p><a href="https://shawnfinn.itch.io/blaze-of-glory" target="_blank" rel="noopener noreferrer">View project ↗</a></article>
+                <article><div class="mini-art"><video muted autoplay loop playsinline preload="metadata"><source src="video/bee.mp4" type="video/mp4"></video></div><h3>Beettalion</h3><p>VR card / tower-defense prototype · Unity</p><a href="https://ericlaputka.itch.io/beettalion" target="_blank" rel="noopener noreferrer">View project ↗</a></article>
+				<article><div class="mini-art"><img src="images/acorn.png" alt="Acorn Golf game jam screenshot"></div><h3>Acorn Golf</h3><p>Solo game jam project · Unity · 36-hour development</p><a href="https://ericlaputka.itch.io/acorngolf" target="_blank" rel="noopener noreferrer">Play on itch.io ↗</a></article>
+				
+				<article><div class="mini-art"><img src="images/plunder.png" alt="Plunderful Voyage screenshot"></div><h3>Plunderful Voyage</h3><p>Global Game Jam 2021 · Gameplay design and programming</p><a href="https://joshmh7128.github.io/Plunderful-Voyage-Builds/" target="_blank" rel="noopener noreferrer">Play project ↗</a></article>
+				<article><div class="mini-art"><img src="images/castle.png" alt="Castle Adventure screenshot"></div><h3>Castle Adventure</h3><p>Roblox platformer · Level and gameplay design</p><a href="https://www.roblox.com/games/4649563372/Castle-Adventure" target="_blank" rel="noopener noreferrer">Play on Roblox ↗</a></article>
+                <article><div class="mini-art"><img src="images/dice.png" alt="Die Trying game jam screenshot"></div><h3>Die Trying</h3><p>Top-down zombie shooter · Unity · AI and level design</p><a href="https://pyrebug.itch.io/die-trying" target="_blank" rel="noopener noreferrer">View project ↗</a></article>
+				<article><div class="mini-art"><video muted autoplay loop playsinline preload="metadata"><source src="video/jump.mp4" type="video/mp4"></video></div><h3>Jumping for Joy</h3><p>2D platformer · Unity / C# · Programmable platforms</p><a href="games/jump/index.html">Play project ↗</a></article>
+				<article><div class="mini-art"><img src="images/scrap.jpg" alt="Scrapshoot game artwork"></div><h3>Scrapshoot</h3><p>RTS / tower defense · Pyrebug Studios</p><a href="https://store.steampowered.com/app/1514640/Scrapshoot/" target="_blank" rel="noopener noreferrer">View on Steam ↗</a></article>
+				
+			</div>
+		</section>
+
+		<section class="archive-secondary">
+			<div class="archive-secondary-heading"><p class="section-kicker">EARLIER WORK & CREATIVE EXPERIMENTS</p><h2>Other things I've made<span class="teal-period">.</span></h2><p>Older class projects and art experiments live here. They're part of my development, but I keep the main homepage focused on the work most relevant to the roles I'm pursuing now.</p></div>
+			<div class="mini-project-grid">
+				<article><div class="mini-art"><video muted autoplay loop playsinline preload="metadata"><source src="video/color.mp4" type="video/mp4"></video></div><h3>Unity Color Tool</h3><p>Earlier editor-tool assignment exploring generated color harmonies from a base color.</p><a href="https://github.uconn.edu/eml17028/DMD4545-Tool_Project-Eric_Laputka/blob/master/ToolProject/Assets/_Scripts/ColorChanger.cs" target="_blank" rel="noopener noreferrer">View code ↗</a></article>
+				<article><div class="mini-art"><img src="images/pitch.png" alt="Game Pitch two-player party game screenshot"></div><h3>Game Pitch</h3><p>Two-player baseball-inspired party game focused on offense, defense, and competitive scoring.</p><a href="https://github.uconn.edu/pages/eml17028/DMD4500_GamePitch/GamePitch/Builds/index.html" target="_blank" rel="noopener noreferrer">View project ↗</a></article>
+
+                <article class="archive-toggle-card">
+                    <div class="mini-art portfolio-switcher" data-portfolio-switcher
+                         data-first-src="images/06_Eric_Laputka_Final_Indoor_Cam_2_Revised.png"
+                         data-first-alt="Interior environment study showing the modeled and textured room"
+                         data-first-label="Interior"
+                         data-second-src="images/06_Eric_Laputka_Final_Outdoor_Cam_1_Revised.png"
+                         data-second-alt="Exterior environment study showing the modeled and textured pool"
+                         data-second-label="Exterior">
+                        <img class="portfolio-switcher-image"
+                             src="images/06_Eric_Laputka_Final_Indoor_Cam_2_Revised.png"
+                             alt="Interior environment study showing the modeled and textured room">
+                        <span class="portfolio-switcher-fallback">Environment study image not found.<br>Check the image path in the HTML.</span>
+                        <button class="portfolio-switcher-button" type="button" aria-pressed="false" aria-label="Switch from interior to exterior environment study">
+                            <span class="portfolio-switcher-prompt">Click to view Exterior</span>
+                        </button>
+                        <span class="portfolio-switcher-label" aria-live="polite">Interior</span>
+                    </div>
+                    <h3>Environment Studies</h3>
+                    <p>A paired look at my interior and exterior environment work, combining 3D modeling, materials, texturing, and lighting.</p>
+                    <span class="archive-static-note">3D / MATERIALS / LIGHTING</span>
+                </article>
+                <article class="archive-toggle-card">
+                    <div class="mini-art portfolio-switcher" data-portfolio-switcher
+                         data-first-src="images/ironRend.png"
+                         data-first-alt="Western revolver prop modeled and textured for a prop art study"
+                         data-first-label="Western Revolver"
+                         data-second-src="images/rayRend.png"
+                         data-second-alt="Futuristic raygun revolver prop modeled and textured for a prop art study"
+                         data-second-label="Raygun">
+                        <img class="portfolio-switcher-image"
+                             src="images/ironRend.png"
+                             alt="Western revolver prop modeled and textured for a prop art study">
+                        <span class="portfolio-switcher-fallback">Add the two prop renders here:<br><strong>images/western-revolver.png</strong><br><strong>images/raygun.png</strong></span>
+                        <button class="portfolio-switcher-button" type="button" aria-pressed="false" aria-label="Switch from Western revolver to Raygun prop">
+                            <span class="portfolio-switcher-prompt">Click to view Raygun</span>
+                        </button>
+                        <span class="portfolio-switcher-label" aria-live="polite">Western Revolver</span>
+                    </div>
+                    <h3>Prop Weapon Studies</h3>
+                    <p>A Western revolver and a futuristic raygun concept. The revolver used symmetry to streamline modeling and UV work; the raygun explored a retro-futuristic design that kept the silhouette of a revolver.</p>
+                    <span class="archive-static-note">3D MODELING / UV / TEXTURING</span>
+                    <a class="archive-inline-link" href="images/props.pdf" target="_blank" rel="noopener noreferrer">View the original prop breakdown PDF ↗</a>
+                </article>
+
+			</div>
+		</section>
+
+		<section class="archive-end-note"><p class="eyebrow">THAT'S THE CURRENT TOUR</p><h2>Want to talk about a project?</h2><p>I'm always happy to get into the details of a system, level, or weird prototype.</p><a class="button button-primary" href="mailto:eric.laputka.gamedev@gmail.com">Get in touch ↗</a></section>
+	</main>
+	<footer id="contact" class="site-footer"><div class="page-width footer-content"><div><p class="eyebrow eyebrow-light">WANT TO TALK ABOUT THE WORK?</p><h2>Let's make a game.</h2></div><div class="footer-contact-links"><a class="footer-email" href="mailto:eric.laputka.gamedev@gmail.com">eric.laputka.gamedev@gmail.com ↗</a><a href="https://www.linkedin.com/in/eric-laputka" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="footer-bottom"><span>Eric Laputka · Technical Game Designer</span><a href="#main">Back to top ↑</a></div></div></footer>
+
+    <script>
+    document.querySelectorAll("[data-portfolio-switcher]").forEach(switcher => {
+        const image = switcher.querySelector(".portfolio-switcher-image");
+        const button = switcher.querySelector(".portfolio-switcher-button");
+        const prompt = switcher.querySelector(".portfolio-switcher-prompt");
+        const label = switcher.querySelector(".portfolio-switcher-label");
+
+        if (!image || !button || !prompt || !label) return;
+
+        const states = [
+            {
+                src: switcher.dataset.firstSrc,
+                alt: switcher.dataset.firstAlt || "",
+                label: switcher.dataset.firstLabel || "First"
+            },
+            {
+                src: switcher.dataset.secondSrc,
+                alt: switcher.dataset.secondAlt || "",
+                label: switcher.dataset.secondLabel || "Second"
+            }
+        ];
+
+        let activeIndex = 0;
+
+        function render() {
+            const active = states[activeIndex];
+            const next = states[1 - activeIndex];
+
+            image.src = active.src;
+            image.alt = active.alt;
+            label.textContent = active.label;
+            prompt.textContent = `Click to view ${next.label}`;
+            button.setAttribute("aria-label", `Switch from ${active.label} to ${next.label}`);
+            button.setAttribute("aria-pressed", String(activeIndex === 1));
+        }
+
+        image.addEventListener("load", () => {
+            switcher.classList.remove("is-missing");
+        });
+
+        image.addEventListener("error", () => {
+            switcher.classList.add("is-missing");
+        });
+
+        button.addEventListener("click", () => {
+            activeIndex = 1 - activeIndex;
+            render();
+        });
+
+        // Check an already-cached or initially-missing image after initialization.
+        if (image.complete && image.naturalWidth === 0) {
+            switcher.classList.add("is-missing");
+        }
+
+        render();
+    });
+    </script>
+
+</body></html>
